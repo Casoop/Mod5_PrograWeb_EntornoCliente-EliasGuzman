@@ -14,6 +14,8 @@ class ControladorGrupo {
     }
   }
   actualizar() {
-    this.vista.mostrar(this.modelo.lista); //trae los datos desde el modelo y los envia a lista donde son utilizados en la linea 4
+    this.vista.mostrar(this.modelo); //trae los datos desde el modelo y los envia a lista donde son utilizados en la linea 4
+
+    //Error: al basarme en el controlador de luz clara coloque this.modelo.lista, sin embargo esto limitaba la información que le llegaba a vista.js dejando por fuera tanto el nombre del taller como el metodo ocupados.
   }
 }

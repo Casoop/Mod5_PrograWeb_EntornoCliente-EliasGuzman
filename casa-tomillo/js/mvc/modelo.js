@@ -17,12 +17,12 @@ class Grupo {
     });
     return suma;
   }
-  agregar(inscripcion) {
-    if (this.ocupados() + inscripcion.personas > 8) {
+  agregar(nuevaInscripcion) {
+    if (this.ocupados() + nuevaInscripcion.personas > 8) {
       // regla
       return false;
     }
-    this.lista.push(inscripcion);
+    this.lista.push(nuevaInscripcion);
     return true;
   }
 }

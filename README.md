@@ -667,12 +667,47 @@ CÓMO USAR ESTE BLOQUE (Clase 04)
 
 | Indicador                                                                 | Sí  | Aún no |
 | ------------------------------------------------------------------------- | --- | ------ |
-| Explico por qué usar un vector de objetos en lugar de vectores paralelos. |     |        |
-| Elijo entre for, for...of y forEach y explico por qué.                    |     |        |
-| Reescribo un for + push con map y un for + if + push con filter.          |     |        |
-| Creo un objeto con propiedades y un método.                               |     |        |
-| Declaro una clase con constructor y la uso con new.                       |     |        |
-| Explico qué hace el modelo, la vista y el controlador.                    |     |        |
+| Explico por qué usar un vector de objetos en lugar de vectores paralelos. | x   |        |
+| Elijo entre for, for...of y forEach y explico por qué.                    | x   |        |
+| Reescribo un for + push con map y un for + if + push con filter.          | x   |        |
+| Creo un objeto con propiedades y un método.                               | x   |        |
+| Declaro una clase con constructor y la uso con new.                       | x   |        |
+| Explico qué hace el modelo, la vista y el controlador.                    | x   |        |
+
+</details>
+
+<details>
+<summary>▼<b>Clase 10 · 26/11/2026 · El DOM: árbol de nodos y selectores</b></summary>
+
+**El árbol de UA2/S10/arbol/index.html** (complete con ├─ y └─)
+
+```text
+body
+├─
+```
+
+**¿Qué muestra?** (UA2/S10/predice: prediga y luego compruebe)
+
+| #   | Código                                                      | Mi predicción | Comprobado |
+| --- | ----------------------------------------------------------- | ------------- | ---------- |
+| 1   | `document.getElementById("titulo").textContent`             |               |            |
+| 2   | `document.getElementsByClassName("plato").length`           |               |            |
+| 3   | `document.querySelector(".plato").textContent`              |               |            |
+| 4   | `document.querySelectorAll("li")[1].textContent`            |               |            |
+| 5   | `document.getElementById("precio").parentElement.tagName`   |               |            |
+| 6   | `p.textContent (después del innerHTML)`                     |               |            |
+| 7   | `document.getElementById("precio") (después del innerHTML)` |               |            |
+
+**Autoevaluación**
+
+| Indicador                                                      | Sí  | Aún no |
+| -------------------------------------------------------------- | --- | ------ |
+| Explico qué es el DOM y dibujo un árbol de nodos.              |     |        |
+| Busco un nodo por id y con querySelector.                      |     |        |
+| Busco varios por clase, etiqueta, name y con querySelectorAll. |     |        |
+| Distingo textContent de innerHTML.                             |     |        |
+| Creo un nodo y lo agrego con append.                           |     |        |
+| Cambio la vista de la miniaplicación sin tocar el modelo.      |     |        |
 
 </details>
 

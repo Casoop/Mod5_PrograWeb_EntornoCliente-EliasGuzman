@@ -155,9 +155,9 @@ Mod5_PrograWeb_EntornoCliente-Nombre/
         <tr>
             <td align="center">S10</td>
             <td>El DOM y sus selectores</td>
-            <td align="left">(Completar al terminar la sesión)</td>
-            <td align="center"><a href="UA2/S10/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA2/S10/capturas/" target="_blank" rel="noopener">Ver</a></td>
+            <td align="left">Aprendí a manejar nodos, crear elementos y limpiar contenedores</td>
+            <td align="center"><a href="UA2/S10/arbol/js/arbol.js" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA2/S10/capturas/S10_autonoma_arbol.png" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S11</td>

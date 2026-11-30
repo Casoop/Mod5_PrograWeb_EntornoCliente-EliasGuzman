@@ -683,7 +683,14 @@ CÓMO USAR ESTE BLOQUE (Clase 04)
 
 ```text
 body
-├─
+├─h1
+├─p
+├─ul
+│   ├─li
+│   ├─li
+│   └─li
+└─script
+
 ```
 
 **¿Qué muestra?** (UA2/S10/predice: prediga y luego compruebe)

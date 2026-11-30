@@ -695,26 +695,26 @@ body
 
 **¿Qué muestra?** (UA2/S10/predice: prediga y luego compruebe)
 
-| #   | Código                                                      | Mi predicción | Comprobado |
-| --- | ----------------------------------------------------------- | ------------- | ---------- |
-| 1   | `document.getElementById("titulo").textContent`             |               |            |
-| 2   | `document.getElementsByClassName("plato").length`           |               |            |
-| 3   | `document.querySelector(".plato").textContent`              |               |            |
-| 4   | `document.querySelectorAll("li")[1].textContent`            |               |            |
-| 5   | `document.getElementById("precio").parentElement.tagName`   |               |            |
-| 6   | `p.textContent (después del innerHTML)`                     |               |            |
-| 7   | `document.getElementById("precio") (después del innerHTML)` |               |            |
+| #   | Código                                                      | Mi predicción   | Comprobado      |
+| --- | ----------------------------------------------------------- | --------------- | --------------- |
+| 1   | `document.getElementById("titulo").textContent`             | Menú del día    | Menú del día    |
+| 2   | `document.getElementsByClassName("plato").length`           | 2               | 2               |
+| 3   | `document.querySelector(".plato").textContent`              | Olla de carne   | Olla de carne   |
+| 4   | `document.querySelectorAll("li")[1].textContent`            | Arroz con leche | Arroz con leche |
+| 5   | `document.getElementById("precio").parentElement.tagName`   | BODY            | P               |
+| 6   | `p.textContent (después del innerHTML)`                     | ₡5 000          | Precio: ₡5 000  |
+| 7   | `document.getElementById("precio") (después del innerHTML)` | N/A             | null            |
 
 **Autoevaluación**
 
 | Indicador                                                      | Sí  | Aún no |
 | -------------------------------------------------------------- | --- | ------ |
-| Explico qué es el DOM y dibujo un árbol de nodos.              |     |        |
-| Busco un nodo por id y con querySelector.                      |     |        |
-| Busco varios por clase, etiqueta, name y con querySelectorAll. |     |        |
-| Distingo textContent de innerHTML.                             |     |        |
-| Creo un nodo y lo agrego con append.                           |     |        |
-| Cambio la vista de la miniaplicación sin tocar el modelo.      |     |        |
+| Explico qué es el DOM y dibujo un árbol de nodos.              | x   |        |
+| Busco un nodo por id y con querySelector.                      | x   |        |
+| Busco varios por clase, etiqueta, name y con querySelectorAll. | x   |        |
+| Distingo textContent de innerHTML.                             | x   |        |
+| Creo un nodo y lo agrego con append.                           | x   |        |
+| Cambio la vista de la miniaplicación sin tocar el modelo.      | x   |        |
 
 </details>
 

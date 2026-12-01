@@ -12,13 +12,13 @@ ayudaTipo.className = "campo-ayuda";
 //agregar al selector padre
 tipoSesion.parentElement.append(ayudaTipo);
 //callback
-tipoSesion.addEventListener("chance", () => {
+tipoSesion.addEventListener("change", () => {
   const precio1 = precioTipo[tipoSesion.value];
   if (precio1 === undefined) {
     ayudaTipo.textContent = ""; //sin el precio se borra la ayuda
     return;
   }
-  ayudaTipo.textContent = `Desde ¢${precio1.toLocaleStrim("es-CR")}`;
+  ayudaTipo.textContent = `Desde ¢${precio1.toLocaleString("es-CR")}`;
 });
 
 //submit se pulsa para enviar solicitud

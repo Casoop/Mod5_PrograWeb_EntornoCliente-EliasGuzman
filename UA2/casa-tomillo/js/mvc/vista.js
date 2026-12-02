@@ -18,11 +18,11 @@ class VistaGrupo {
     estadoGrupo.textContent = `${grupo.taller} · ${grupo.ocupados()} de 8`; //Se imprime en la página
 
     grupo.lista.forEach((l) => {
-      //OBSOLETO: //l: se refiere al objeto dentro del vector
       //OBSOLETO: console.log(`- ${l.nombre}: ${l.personas}`); //se imprime en la consola
 
       //como funciona el li dentro del ul, aprovechando el forEach
       const li = document.createElement("li"); //en cada iteración del ciclo se crea un elemento li
+      //l: se refiere al objeto dentro del vector
       li.innerHTML = `${l.nombre}: <strong>${l.personas}</strong>`; //se le injecta el texto con el formato y datos deseados
       listaGrupo.append(li); //se añade como apendice al final de listaGrupo
       //tanto l.nombre como l.personas son propiedades de cada inscripción, la vista solo se encarga de leer los datos, no de cambiarlos

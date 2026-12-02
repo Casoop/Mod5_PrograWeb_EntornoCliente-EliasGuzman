@@ -1,4 +1,5 @@
 //controlador.js - CONTROLADOR: recibe la accion y coordina
+
 class ControladorReservas {
   constructor(modelo, vista) {
     //recibe los objetos.
@@ -10,8 +11,13 @@ class ControladorReservas {
     if (!this.modelo.agregar(nueva)) {
       //! no logico invierte el boleano
       this.vista.error(`Precio invalido para ${cliente}`);
+      //S13 si no hubo error. validar la vista
+    } else {
+      //borrar aviso anterior
+      this.vista.limpiarAviso();
     }
   }
+
   actualizar() {
     //usa las dos partes. toma los datos del modelo y se los entraga a la vista
     this.vista.mostrar(this.modelo.lista);

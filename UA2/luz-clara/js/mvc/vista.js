@@ -22,9 +22,23 @@ class VistaReservas {
     //innerHTML porque lleva la etiqueta <strong>
     p.innerHTML = `Ingresos: <strong>¢${m}</strong>`;
   }
+  //error(texto): lo llama el CONTROLADOR en reservar() cuando el
+  //MODELO rechaza la reserva (this.modelo.agregar devolvió false)
   error(texto) {
     const aviso = document.getElementById("aviso-reservas");
+    //text content: solo texto, en la página
     aviso.textContent = texto;
+    //pintar de rojo el mensaje de error
+    aviso.classList.add("aviso-error"); //S13 estilo por clase
+    //y tambien en rojo en la consola, para quien program
     console.error(texto);
+  }
+  //NUEVO (S13) lo llama el CONTROLADOR en reservar() si el modelo aceptó la reserva
+  //metodo nuevo lo llama el controlador para borrar el aviso cuando la reserva es valida
+  limpiarAviso() {
+    const aviso = document.getElementById("aviso-reservas");
+    aviso.textContent = "";
+    //quita el rojo y deja el aspecto normal
+    aviso.classList.remove("aviso-error");
   }
 }

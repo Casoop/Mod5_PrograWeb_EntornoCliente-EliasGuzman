@@ -31,7 +31,7 @@ Texto blanco sobre un fondo rojo*/
   position: relative;
   transition:
     opacity 0.3s,
-    filter 0.3;
+    filter 0.3s;
   cursor: pointer;
 }
 

@@ -160,11 +160,11 @@ Mod5_PrograWeb_EntornoCliente-Nombre/
             <td align="center"><a href="UA2/S10/capturas/S10_autonoma_arbol.png" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
-            <td align="center">S11</td>
+            <td align="center">S12</td>
             <td>Eventos</td>
-            <td align="left">(Completar al terminar la sesión)</td>
-            <td align="center"><a href="UA2/S11/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA2/S11/capturas/" target="_blank" rel="noopener">Ver</a></td>
+            <td align="left">Aprendí a registrar interacciones con la pagina o elemento de la misma con addEventListener</td>
+            <td align="center"><a href="UA2/S12/teclas/js/teclas.js" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA2/S12/capturas/S11_autonoma_teclas.png" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S12</td>
@@ -715,6 +715,32 @@ body
 | Distingo textContent de innerHTML.                             | x   |        |
 | Creo un nodo y lo agrego con append.                           | x   |        |
 | Cambio la vista de la miniaplicación sin tocar el modelo.      | x   |        |
+
+</details>
+
+<details>
+<summary>▼<b>Clase 12 · 30/11/2026 · Eventos</b></summary>
+
+**¿Qué pasa?** (prediga y luego compruebe en su sitio)
+
+| #   | Situación                                                         | Mi predicción                                             | Comprobado                      |
+| --- | ----------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------- |
+| 1   | `boton.addEventListener("click", avisar())`                       | Se registra el click                                      |                                 |
+| 2   | `boton.addEventListener("onclick", avisar)`                       | ERROR                                                     |                                 |
+| 3   | `form.addEventListener("submit", () => { … }) sin preventDefault` | Se recarga la pagina                                      |                                 |
+| 4   | `Doble clic en un título de clic.js`                              | Doble clic: ahora dice PRODUCTO                           | Doble clic: ahora dice PRODUCTO |
+| 5   | `"7" + 1 al leer personas sin Number`                             | "7" 1 al leer personas sin Number (se juntan las cadenas) |                                 |
+
+**Autoevaluación**
+
+| Indicador                                                      | Sí  | Aún no |
+| -------------------------------------------------------------- | --- | ------ |
+| Registro un evento con addEventListener.                       | x   |        |
+| Uso el objeto evento (type, target, key) y preventDefault.     | x   |        |
+| Uso eventos de mouse: click, dblclick, mouseover, mouseout.    | x   |        |
+| Uso eventos de teclado: keydown y keyup.                       | x   |        |
+| Uso input, change y submit en un formulario.                   | x   |        |
+| Conecto un formulario con el controlador de la miniaplicación. | x   |        |
 
 </details>
 

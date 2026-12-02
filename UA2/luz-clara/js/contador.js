@@ -8,6 +8,6 @@ mensaje.addEventListener("input", () => {
 
 mensaje.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
-    console.log("Enter: salto de linea en mensaje");
+    console.log("Enter: salto de linea en el mensaje");
   }
 });

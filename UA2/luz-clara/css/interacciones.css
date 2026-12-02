@@ -1,0 +1,77 @@
+/*interacciones.css - Clases de JS pone y quita
+se enlaza DESPUES de estilos.css en index.html. contacto.html y galeria.html*/
+/*Aviso de error
+Texto blanco sobre un fondo rojo*/
+/*Creando el selector y sus propiedades*/
+.aviso-error {
+  color: var(--color-blanco);
+  background-color: #b23a2e;
+  /*aplica algo de relleno*/
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radio);
+  font-weight: bold;
+}
+
+/*Tarjetas resaltadas con un clic (clases.js) y su transición*/
+.tarjeta {
+  /*contorno invisible con finalidad de que al resaltar no se mueva nada*/
+  outline: 3px solid transparent;
+  transition:
+    outline-color 0.3s,
+    background-color 0.3s;
+}
+
+.tarjeta.resaltada {
+  outline-color: var(--color-acento);
+  background-color: #fbf3ec;
+}
+
+/*Obras favoritas de galeria (favoritas.js)*/
+#mosaico .pieza {
+  position: relative;
+  transition:
+    opacity 0.3s,
+    filter 0.3;
+  cursor: pointer;
+}
+
+#mosaico .pieza.favorita {
+  outline: 4px solid var(--color-acento);
+  /*contorno hacia adentro*/
+  outline-offset: -4px;
+}
+/*::after* agregar una estrella sobre obra favorita*/
+#mosaico .pieza.favorita::after {
+  content: "★";
+  /*posicion absoluta*/
+  position: absolute;
+  top: 1.2rem;
+  right: 1.6rem;
+  color: #ffd257;
+  text-shadow: 0 0 0.4rem rgba(0, 0, 0, 0.7);
+}
+/*clase solo favoritas para que las demas se apaguen*/
+#mosaico.solo-favoritas .pieza:not(.favorita) {
+  opacity: 0.15;
+  filter: grayscale(1);
+}
+/*botn de favoritas*/
+.boton-favoritas {
+  margin-top: var(--esp-sm);
+  padding: 0.6rem 1.6rem;
+  font: inherit;
+  color: var(--color-acento);
+  background-color: transparent;
+  border: 1px solid var(--color-acento);
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+/*boton activo o encendido*/
+.boton-favoritas.activo {
+  color: var(--color-blanco);
+  background-color: var(--color-marca);
+}

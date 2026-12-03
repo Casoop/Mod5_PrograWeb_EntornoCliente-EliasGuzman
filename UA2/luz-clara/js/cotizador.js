@@ -36,3 +36,24 @@ function calcularEstimado() {
 tipoSesion.addEventListener("change", calcularEstimado);
 radiosLugar.forEach((r) => r.addEventListener("change", calcularEstimado));
 calcularEstimado();
+
+//PARTE B: Enviar solo con la casilla acepto... marcada
+const casillaAcepto = document.getElementById("acepto");
+//encender el boton
+const botonEnviar = document.querySelector("#solicitud button[type=submit]");
+
+function actualizarEnvio() {
+  //apaga o enciende dependiendo del disable
+  botonEnviar.disabled = !casillaAcepto.checked;
+  console.log(`Enviar habilitado: ${!botonEnviar.disabled}`);
+}
+//revisa cada cambio y lo actualiza
+casillaAcepto.addEventListener("change", actualizarEnvio);
+actualizarEnvio();
+
+//reset para limpiar el formulario
+formulario.addEventListener("reset", () => {
+  botonEnviar.disabled = true;
+
+  estimado.textContent = "Elija el tipo y el lugar para ver el estimado.";
+});

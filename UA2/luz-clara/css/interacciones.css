@@ -77,8 +77,8 @@ Texto blanco sobre un fondo rojo*/
 }
 
 /*Agregado de S14*/
-/*:disable: para desabilitar un boton*/
-.boton:disable {
+/*:disabled: para desabilitar un boton*/
+.boton:disabled {
   opacity: 0.45; /*da aspecto de apagado*/
   cursor: not-allowed; /*cursor peohibido*/
 }

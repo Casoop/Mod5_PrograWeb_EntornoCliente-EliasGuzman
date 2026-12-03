@@ -1,0 +1,36 @@
+/*interaccion.css - EL estado del grupo con clases*/
+
+/*1) Crear casa-tomillo/css/interaccion.css con .grupo-abierto, .grupo-lleno y .aviso-error.
+2) En vista.js, dentro de mostrar: calcular si está lleno y usar classList.toggle(clase, condición) para las dos clases.
+3) En error: classList.add("aviso-error").
+4) Inscribir 1, persona con el formulario (S12) y ver el cambio.
+5) Captura y commit.*/
+
+.grupo-abierto {
+  color: var(--blanco);
+  background-color: var(--verde);
+  /*aplica el relleno*/
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radio);
+  font-weight: bold;
+}
+
+.grupo-lleno {
+  color: var(--blanco);
+  background-color: var(--terracota);
+  /*aplica el relleno*/
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radio);
+  font-weight: bold;
+}
+
+/*Aviso de error
+Texto blanco sobre fondo rojo*/
+.aviso-error {
+  color: var(--blanco);
+  background-color: #b23a2e;
+  /*aplica el relleno*/
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radio);
+  font-weight: bold;
+}

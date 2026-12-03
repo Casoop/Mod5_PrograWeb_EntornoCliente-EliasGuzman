@@ -11,6 +11,9 @@ class ControladorGrupo {
     if (!this.modelo.agregar(nueva)) {
       //el ! se refiere al no logico, por lo cual si desde la linea 23 llega un false se entra este if
       this.vista.error(`No hay cupo para ${nombre} (${personas})`); //envia el texto del error a la linea 12 de vista.js (esto es el (texo) del console.error)
+    } else {
+      //S13: si no se presento el error
+      this.vista.limpiarAviso();
     }
   }
   actualizar() {

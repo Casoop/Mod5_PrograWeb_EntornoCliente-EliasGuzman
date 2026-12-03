@@ -2,7 +2,6 @@
 
 //nodos
 const estadoGrupo = document.getElementById("estado-grupo");
-
 const avisoGrupo = document.getElementById("aviso-grupo");
 
 class VistaGrupo {
@@ -17,6 +16,11 @@ class VistaGrupo {
     //OBSOLETO: console.log(`${grupo.taller} · ${grupo.ocupados()} de 8`); //se imprime en la consola
     estadoGrupo.textContent = `${grupo.taller} · ${grupo.ocupados()} de 8`; //Se imprime en la página
 
+    //S13 toggle
+    const lleno = grupo.ocupados() >= 8; // Compara ocupados contra el límite (8): guarda true si ya se llenó, false si aún queda cupo
+    estadoGrupo.classList.toggle("grupo-lleno", lleno); //si la condicion es verdadera la clase se cambia a grupo-lleno, Si lleno es true (8 de 8), pone la clase terracota; si es false, la quita
+    estadoGrupo.classList.toggle("grupo-abierto", !lleno); //si la condicion es falsa la clase se cambia a grupo-abierto, El operador ! invierte el booleano: si lleno es false (!false = true), pone la clase verde; si se llena, la quita
+
     grupo.lista.forEach((l) => {
       //OBSOLETO: console.log(`- ${l.nombre}: ${l.personas}`); //se imprime en la consola
 
@@ -29,8 +33,20 @@ class VistaGrupo {
     });
   }
   error(texto) {
+    //permite imprimir el error en la cosola
     console.error(texto); //mensaje en rojo que aparecera si el modelo no acepta la inscripción
     avisoGrupo.textContent = `${texto}`; //Se imprime en la página
+
+    //S13 estilo por clase
+    avisoGrupo.classList.add("aviso-error");
+  }
+
+  //S13 llama al controlador para borrar el aviso si la reserva fue valida
+  limpiarAviso() {
+    //deja el mensaje vacio
+    avisoGrupo.textContent = "";
+    //remueve la clase aplicada
+    avisoGrupo.classList.remove("aviso-error");
   }
 }
 

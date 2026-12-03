@@ -75,3 +75,20 @@ Texto blanco sobre un fondo rojo*/
   color: var(--color-blanco);
   background-color: var(--color-marca);
 }
+
+/*Agregado de S14*/
+/*:disable: para desabilitar un boton*/
+.boton:disable {
+  opacity: 0.45; /*da aspecto de apagado*/
+  cursor: not-allowed; /*cursor peohibido*/
+}
+
+/*el estimado en vivo del cotizador, Para destacar el precio*/
+.estimado {
+  margin-top: var(--esp-sm);
+  padding: 0.8rem 1.2rem;
+  font-weight: bold;
+  color: var(--color-marca);
+  background-color: var(--color-fondo-alt);
+  border-left: 4px solid var(--color-acento);
+}

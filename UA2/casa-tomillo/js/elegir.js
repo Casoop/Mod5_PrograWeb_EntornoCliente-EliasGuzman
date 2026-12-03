@@ -21,11 +21,25 @@ filasCalendario.forEach((f) => {
     //el mensaje dentro del section cambiara, se utilizara textContent ya que sino no cambia el texto dentro del mismo
     //se imprime el nivel de esa fila, nota se pone textContent ya que se necesita el texto dentro de nivel calendario
     mensajeCalendario.textContent = `Nivel: ${nivelCalendario.textContent}`;
+
+    //S13 - ERROR
+    f.classList.add("encima");
+  });
+
+  //S13 - ERROR
+  f.addEventListener("mouseout", () => {
+    f.classList.remove("encima");
   });
 
   //para la fila de turno se añade un addEventListener (click), clickear la fila, realizara lo siguiente:
   f.addEventListener("click", () => {
     //ademas de imprimir el nivel de esa fila, con lastElementChild.textContent se imprime el precio de la misma
     mensajeCalendario.textContent = `Elegido: ${nivelCalendario.textContent} · ₡${f.lastElementChild.textContent}`;
+
+    /*//S13 - ERROR
+    filasCalendario.forEach((f) => {
+      f.className.remove("seleccionada");
+    });
+    f.classList.add("seleccionada");*/
   });
 });

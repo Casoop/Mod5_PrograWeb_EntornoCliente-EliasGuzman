@@ -34,3 +34,15 @@ Texto blanco sobre fondo rojo*/
   border-radius: var(--radio);
   font-weight: bold;
 }
+
+/*S13*/
+
+.encima {
+  color: red;
+  background-color: black;
+}
+
+.seleccionada {
+  color: yellow;
+  background-color: purple;
+}

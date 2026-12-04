@@ -22,13 +22,13 @@ filasCalendario.forEach((f) => {
     //se imprime el nivel de esa fila, nota se pone textContent ya que se necesita el texto dentro de nivel calendario
     mensajeCalendario.textContent = `Nivel: ${nivelCalendario.textContent}`;
 
-    //S13 - ERROR
-    f.classList.add("encima");
+    //S13 - Ejercicio 2
+    f.classList.add("encima"); //añade la clase encima si se cumple la condición
   });
 
-  //S13 - ERROR
+  //S13 - Ejercicio 2
   f.addEventListener("mouseout", () => {
-    f.classList.remove("encima");
+    f.classList.remove("encima"); //quita la clase encima si el mouse ya no se encuentra encima de la fila
   });
 
   //para la fila de turno se añade un addEventListener (click), clickear la fila, realizara lo siguiente:
@@ -36,10 +36,19 @@ filasCalendario.forEach((f) => {
     //ademas de imprimir el nivel de esa fila, con lastElementChild.textContent se imprime el precio de la misma
     mensajeCalendario.textContent = `Elegido: ${nivelCalendario.textContent} · ₡${f.lastElementChild.textContent}`;
 
-    /*//S13 - ERROR
+    //S13 - Ejercicio 2
     filasCalendario.forEach((f) => {
-      f.className.remove("seleccionada");
+      //forEach secundario se encarga de recorrer nuevamente cada una de las filas y le quita la clase seleccionada antes de añadir la nueva
+      f.classList.remove("seleccionada");
     });
-    f.classList.add("seleccionada");*/
+    f.classList.add("seleccionada"); //añade la clase seleccionada unicamente a la fila clickeada
+
+    // Busca todas las filas que quedaron con la clase seleccionada y cuenta cuántas son (.length)
+    const lasSeleccionadas = document.querySelectorAll(
+      "tbody tr.seleccionada",
+    ).length;
+    console.log(
+      `Elegido: ${nivelCalendario.textContent} · filas seleccionadas: ${lasSeleccionadas}`,
+    );
   });
 });

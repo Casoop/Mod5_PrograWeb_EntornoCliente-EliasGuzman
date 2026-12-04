@@ -37,12 +37,14 @@ Texto blanco sobre fondo rojo*/
 
 /*S13*/
 
-.encima {
-  color: red;
-  background-color: black;
+.encima td,
+.encima th {
+  color: var(--blanco);
+  background-color: var(--verde);
 }
 
-.seleccionada {
-  color: yellow;
-  background-color: purple;
+.seleccionada td,
+.seleccionada th {
+  color: var(--blanco);
+  background-color: var(--verde-oscuro);
 }

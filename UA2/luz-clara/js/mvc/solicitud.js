@@ -40,3 +40,9 @@ formulario.addEventListener("submit", (evento) => {
   formulario.reset();
   ayudaTipo.textContent = "";
 });
+
+//PARTE C:(S15) Al cargar la página recupere las reservas guardadas
+if (reservas.cargar()) {
+  reservas.actualizar(); //la VISTA muestra las guardadas
+  console.log("Reservas recuperadas de localStorage");
+}

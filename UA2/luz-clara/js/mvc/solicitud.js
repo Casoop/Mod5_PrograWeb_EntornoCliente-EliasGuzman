@@ -36,6 +36,8 @@ formulario.addEventListener("submit", (evento) => {
   // Se le pide al CONTROLADOR (S9) que reserve y que actualice la vista
   reservas.reservar(cliente1, servicio, preciosTipo[tipo]);
   reservas.actualizar();
+  //(s15)guardar lo de controlador en localStorage
+  reservas.guardar();
   // Deja el formulario vacío y borra la ayuda del precio
   formulario.reset();
   ayudaTipo.textContent = "";

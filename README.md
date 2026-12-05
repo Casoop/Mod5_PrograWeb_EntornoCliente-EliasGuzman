@@ -167,25 +167,25 @@ Mod5_PrograWeb_EntornoCliente-Nombre/
             <td align="center"><a href="UA2/S12/capturas/S11_autonoma_teclas.png" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
-            <td align="center">S12</td>
-            <td>Modificación de estilos con JavaScript</td>
-            <td align="left">(Completar al terminar la sesión)</td>
-            <td align="center"><a href="UA2/S12/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA2/S12/capturas/" target="_blank" rel="noopener">Ver</a></td>
-        </tr>
-        <tr>
             <td align="center">S13</td>
-            <td>Estados de controles: radio, checkbox y select</td>
-            <td align="left">(Completar al terminar la sesión)</td>
-            <td align="center"><a href="UA2/S13/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA2/S13/capturas/" target="_blank" rel="noopener">Ver</a></td>
+            <td>Modificación de estilos con JavaScript</td>
+            <td align="left">Aprendí sobre las distintas formas de modificual un estilo utilizando classList y Style</td>
+            <td align="center"><a href="UA2/S13/pendientes/js/pendientes.js" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA2/S13/capturas/S12_autonoma_pendientes.png" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S14</td>
-            <td>JSON: sintaxis, estructura y validadores</td>
+            <td>Estados de controles: radio, checkbox y select</td>
             <td align="left">(Completar al terminar la sesión)</td>
             <td align="center"><a href="UA2/S14/" target="_blank" rel="noopener">Ver</a></td>
             <td align="center"><a href="UA2/S14/capturas/" target="_blank" rel="noopener">Ver</a></td>
+        </tr>
+        <tr>
+            <td align="center">S15</td>
+            <td>JSON: sintaxis, estructura y validadores</td>
+            <td align="left">(Completar al terminar la sesión)</td>
+            <td align="center"><a href="UA2/S15/" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA2/S15/capturas/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S15</td>
@@ -751,23 +751,23 @@ body
 
 | #   | Código                                                              | Mi predicción | Comprobado |
 | --- | ------------------------------------------------------------------- | ------------- | ---------- |
-| 1   | `c.style.color (el color viene del <style>)`                        |               |            |
-| 2   | `c.style.color después de c.style.color = "red"`                    |               |            |
-| 3   | `c.classList.toggle("activa") (no la tiene)`                        |               |            |
-| 4   | `c.classList.contains("activa")`                                    |               |            |
-| 5   | `c.classList.toggle("activa") otra vez`                             |               |            |
-| 6   | `c.className después de add("x") dos veces`                         |               |            |
-| 7   | `document.body.children.length después de c.style.display = "none"` |               |            |
+| 1   | `c.style.color (el color viene del <style>)`                        | verde         |            |
+| 2   | `c.style.color después de c.style.color = "red"`                    | rojo          |            |
+| 3   | `c.classList.toggle("activa") (no la tiene)`                        | No cambia     |            |
+| 4   | `c.classList.contains("activa")`                                    | Error         |            |
+| 5   | `c.classList.toggle("activa") otra vez`                             | No cambia     |            |
+| 6   | `c.className después de add("x") dos veces`                         | x             |            |
+| 7   | `document.body.children.length después de c.style.display = "none"` | 2             |            |
 
 **Autoevaluación**
 
 | Indicador                                                   | Sí  | Aún no |
 | ----------------------------------------------------------- | --- | ------ |
-| Cambio propiedades de caja, texto, color y fondo con style. |     |        |
-| Oculto y muestro con display y muevo con position.          |     |        |
-| Uso classList.add, remove, toggle y contains.               |     |        |
-| Explico por qué conviene classList para los estados.        |     |        |
-| Uso transition en el CSS para animar un cambio de clase.    |     |        |
+| Cambio propiedades de caja, texto, color y fondo con style. | x   |        |
+| Oculto y muestro con display y muevo con position.          | x   |        |
+| Uso classList.add, remove, toggle y contains.               | x   |        |
+| Explico por qué conviene classList para los estados.        | x   |        |
+| Uso transition en el CSS para animar un cambio de clase.    | x   |        |
 
 </details>
 

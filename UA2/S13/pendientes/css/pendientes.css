@@ -1,6 +1,37 @@
-li .base {
-  outline: 3px solid black;
+/*Ejercicio 3 · Pendientes del día
+
+1) Copiar index.html.
+2) Escribir pendientes.css con la clase .hecha y una transición.
+3) En pendientes.js: una función actualizarResumen que cuente las li.hecha; un clic en cada li hace toggle("hecha") y actualiza el resumen.
+4) Captura y commit.*/
+
+/*clase para las tareas cuando aun se encuentran pendientes*/
+#pendientes li {
+  outline: 3px solid #666666;
+  color: black;
+  background-color: #fff;
+  list-style: none; /*quita los puntos*/
+
+  /*Le da forma al contenedor*/
+  padding: 8px 16px;
+  border-radius: 6px;
+  margin-top: 10px;
+
+  /*cambia el modo del cursor a puntero*/
+  cursor: pointer;
+
+  /*transición, se encarga de evitar que la transcición se instantanea*/
+  transition:
+    background-color 0.3s,
+    color 0.3s;
 }
 
-.hecha {
+/*clase que se aplicara encima de la anterior cuando tengan el estado hechas*/
+#pendientes li.hecha {
+  /*apunta al li dentro de pendientes que tiene la clase hecha, esta se da por medio del toggle*/
+  background-color: #d0f0c0;
+  color: #666666;
+
+  /*se encarga de poner la linea por encima*/
+  text-decoration: line-through;
 }

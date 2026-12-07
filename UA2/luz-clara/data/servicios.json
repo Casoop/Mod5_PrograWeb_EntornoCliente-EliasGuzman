@@ -1,0 +1,53 @@
+{
+  "estudio": "Luz Clara",
+  "ubicación": { "barrio": "Barrio Escalante", "lat": 9.9339, "lng": -84.0655 },
+  "servicios": [
+    {
+      "id": 1,
+      "nombre": "Retrato individual",
+      "categoria": "retrato",
+      "precio": 45000,
+      "disponible": true
+    },
+
+    {
+      "id": 2,
+      "nombre": "Retrato familiar",
+      "categoria": "retrato",
+      "precio": 65000,
+      "disponible": true
+    },
+
+    {
+      "id": 3,
+      "nombre": "Producto para tienda en linea",
+      "categoria": "producto",
+      "precio": 30000,
+      "disponible": true
+    },
+
+    {
+      "id": 4,
+      "nombre": "Producto con modelo",
+      "categoria": "producto",
+      "precio": 80000,
+      "disponible": false
+    },
+
+    {
+      "id": 5,
+      "nombre": "Evento corporativo",
+      "categoria": "evento",
+      "precio": 120000,
+      "disponible": true
+    },
+
+    {
+      "id": 6,
+      "nombre": "Boda (medio día)",
+      "categoria": "evento",
+      "precio": 250000,
+      "disponible": false
+    }
+  ]
+}

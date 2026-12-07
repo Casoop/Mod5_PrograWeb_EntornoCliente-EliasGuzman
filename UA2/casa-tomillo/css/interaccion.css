@@ -48,3 +48,11 @@ Texto blanco sobre fondo rojo*/
   color: var(--blanco);
   background-color: var(--verde-oscuro);
 }
+
+/*S14 · Ejercicio 1*/
+.opcion-marca:disabled + .opcion-etiqueta {
+  /*Se activa en caso de que el input con la clase opción marca se encuentre deshabilitado y afecta a la clase opcion-etiqueta (su hermano)*/
+  opacity: 0.45; /*da aspecto de apagado*/
+  cursor: not-allowed; /*cursor prohibido*/
+  text-decoration: line-through; /*linea sobre el texto*/
+}

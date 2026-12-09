@@ -105,6 +105,20 @@ function llenarSelect() {
 function registroDelFormulario() {
   // Buscar el item elegido con find (codigo === selItem.value)
   // return new Registro(nombre sin espacios, item, cantidad, extra.checked)
+  const item = catalogo.find((x) => x.codigo === selItem.value);
+  return new Registro(
+    cliente.value.trim(),
+    item,
+    cantidad.value,
+    extra.checked,
+  );
+}
+
+function revisarFormulario() {
+  // nombreOk: al menos 3 letras (trim) · cantidadOk: Number(cantidad) >= 1
+  // classList.toggle("error", …) en el nombre si escribió algo muy corto
+  // enviar.disabled = … (apagado si algo no está bien)
+  // estimado: "Total estimado: ₡…" con registroDelFormulario().total()
   const nombreOk = cliente.value.trim().length >= 3;
   const cantidadOk = Number(cantidad.value) >= 1;
   cliente.classList.toggle("error", cliente.value.length > 0 && !nombreOk);
@@ -116,45 +130,103 @@ function registroDelFormulario() {
     estimado.textContent = "Total estimado: ¢0";
   }
 }
-
-function revisarFormulario() {
-  // nombreOk: al menos 3 letras (trim) · cantidadOk: Number(cantidad) >= 1
-  // classList.toggle("error", …) en el nombre si escribió algo muy corto
-  // enviar.disabled = … (apagado si algo no está bien)
-  // estimado: "Total estimado: ₡…" con registroDelFormulario().total()
-}
+cliente.addEventListener("input", revisarFormulario);
+cantidad.addEventListener("input", revisarFormulario);
+selItem.addEventListener("change", revisarFormulario);
+extra.addEventListener("change", revisarFormulario);
 
 // Pista: addEventListener "input" en cliente y cantidad;
 // "change" en item, extra y filtro
+filtro.addEventListener("change", mostrarCatalogo);
 
 // ---------- 3. Historial
 function mostrarRegistros() {
   // Vaciar la lista y crear un <li> por registro con r.resumen()
+  listaRegistros.innerHTML = "";
+  registros.forEach((r) => {
+    const li = document.createElement("li");
+    li.textContent = r.resumen();
+    listaRegistros.append(li);
+  });
 }
 
 function guardarRegistros() {
   // localStorage.setItem(CLAVE_REGISTROS, JSON.stringify(registros))
+  localStorage.setItem(CLAVE_REGISTROS, JSON.stringify(registros));
 }
 
 function cargarRegistros() {
   // getItem → si es null, salir · JSON.parse → map(…) a new Registro(…)
+  const texto = localStorage.getItem(CLAVE_REGISTROS);
+  if (texto === null) return;
+  registros = JSON.parse(texto).map(
+    (r) => new Registro(r.cliente, r.item, r.cantidad, r.extra, r.fecha),
+  );
+  console.log(`Registros recuperados: ${registros.length}`);
 }
 
 // Pista: evento "submit" del formulario: preventDefault, crear, push,
 // guardar, mostrar, reset y revisarFormulario()
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const nuevo = registroDelFormulario();
+  registros.push(nuevo);
+  guardarRegistros();
+  mostrarRegistros();
+  console.log(`Registrado: ${nuevo.resumen()}`);
+  formulario.reset();
+  revisarFormulario();
+});
 
 // ---------- 4. Geolocalización
 function mostrarUbicacion(u) {
   // "Ubicación guardada: lat, lng · fecha"
+  textoUbicacion.textContent =
+    `Ubicación guardada: ${u.lat}, ${u.lng}` +
+    ` . ${new Date(u.fecha).toLocaleString("es-CR")}`;
 }
 
 // Pista: click en #ubicar: revisar "geolocation" in navigator,
 // getCurrentPosition(éxito, error). En el éxito: objeto { lat, lng, fecha },
 // setItem con JSON.stringify y mostrarUbicacion. En el error: el mensaje.
-
+document.getElementById("ubicar").addEventListener("click", () => {
+  if (!("geolocation" in navigation)) {
+    textoUbicacion.textContent = "Este navegador no tiene geolocalización.";
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      const u = {
+        lat: Number(position.coords.latitude.toFixed(4)),
+        lng: Number(position.coords.longitude.toFixed(4)),
+        fecha: new Date().toISOString(),
+      };
+      localStorage.setItem(CLAVE_UBICACION, JSON.stringify(u));
+      mostrarUbicacion(u);
+    },
+    (problema) => {
+      textoUbicacion.textContent = `No se pudo ubicar: ${problema.message}`;
+    },
+  );
+});
 // ---------- Inicio
 // a) Si hay ubicación guardada, mostrarla
 // b) cargarRegistros() y mostrarRegistros()
 // c) fetch("data/servicios.json") → respuesta.json() →
 //    catalogo = datos.servicios;
 //    mostrarCatalogo(); llenarSelect(); revisarFormulario();
+const ubicacionGuardada = localStorage.getItem(CLAVE_UBICACION);
+if (ubicacionGuardada != null) {
+  mostrarUbicacion(JSON.parse(ubicacionGuardada));
+}
+cargarRegistros();
+mostrarRegistros();
+
+fetch("data/servicios.json")
+  .then((respuesta) => respuesta.json())
+  .then((datos) => {
+    catalogo = datos.servicios;
+    console.log(`${datos.negocio}: ${catalogo.length} servicios`);
+    mostrarCatalogo();
+    revisarFormulario();
+  });

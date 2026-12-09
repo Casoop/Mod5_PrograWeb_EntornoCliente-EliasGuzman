@@ -190,7 +190,7 @@ function mostrarUbicacion(u) {
 // getCurrentPosition(éxito, error). En el éxito: objeto { lat, lng, fecha },
 // setItem con JSON.stringify y mostrarUbicacion. En el error: el mensaje.
 document.getElementById("ubicar").addEventListener("click", () => {
-  if (!("geolocation" in navigation)) {
+  if (!("geolocation" in navigator)) {
     textoUbicacion.textContent = "Este navegador no tiene geolocalización.";
     return;
   }
@@ -228,5 +228,6 @@ fetch("data/servicios.json")
     catalogo = datos.servicios;
     console.log(`${datos.negocio}: ${catalogo.length} servicios`);
     mostrarCatalogo();
+    llenarSelect();
     revisarFormulario();
   });

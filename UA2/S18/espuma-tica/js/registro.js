@@ -41,7 +41,8 @@ class Registro {
   resumen() {
     // "cliente · cantidad × nombre · ₡total · fecha"
     // Fecha: new Date(this.fecha).toLocaleDateString("es-CR")
-    const dia = new Date(this.fecha).toLocaleDateString("es-CR"); //AQUI
+    const dia = new Date(this.fecha).toLocaleDateString("es-CR");
+
     //plantilla para mostrar la lista
     return (
       `${this.cliente} . ${this.cantidad} X ${this.item.nombre}` +

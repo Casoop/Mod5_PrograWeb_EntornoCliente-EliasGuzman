@@ -1,0 +1,21 @@
+{
+  "negocio": "Lavacar Espuma Tica",
+  "servicios": [
+    { "codigo": "LV-01", "nombre": "Lavado sencillo", "categoria": "lavado",
+      "precio": 4000, "disponible": true, "destacado": false },
+    { "codigo": "LV-02", "nombre": "Lavado completo", "categoria": "lavado",
+      "precio": 7000, "disponible": true, "destacado": true },
+    { "codigo": "LV-03", "nombre": "Lavado de motor", "categoria": "lavado",
+      "precio": 9000, "disponible": false, "destacado": false },
+    { "codigo": "LV-04", "nombre": "Encerado a mano", "categoria": "encerado",
+      "precio": 15000, "disponible": true, "destacado": false },
+    { "codigo": "LV-05", "nombre": "Pulido de faros", "categoria": "encerado",
+      "precio": 12000, "disponible": true, "destacado": false },
+    { "codigo": "LV-06", "nombre": "Aspirado interior", "categoria": "interior",
+      "precio": 5000, "disponible": true, "destacado": false },
+    { "codigo": "LV-07", "nombre": "Limpieza de tapicería", "categoria": "interior",
+      "precio": 25000, "disponible": true, "destacado": false },
+    { "codigo": "LV-08", "nombre": "Ozono antiolores", "categoria": "interior",
+      "precio": 10000, "disponible": false, "destacado": false }
+  ]
+}

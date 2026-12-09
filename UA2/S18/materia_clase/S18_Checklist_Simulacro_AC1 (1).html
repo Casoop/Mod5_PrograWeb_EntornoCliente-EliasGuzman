@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulacro AC1 (S18) - Checklist</title>
+<style>
+  :root {
+    --azul: #0B57A4; --azul-osc: #0A3D73; --naranja: #C55A11;
+    --verde: #10b981; --ambar: #f59e0b; --rojo: #dc2626; --gris: #9ca3af;
+    --fondo: #f4f6f9; --borde: #dde3ea; --texto: #1f2937; --suave: #6b7280;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, var(--azul) 0%, var(--azul-osc) 100%); color: var(--texto); min-height: 100vh; padding: 20px; }
+  .container { max-width: 1040px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.25); overflow: hidden; }
+  .header { background: var(--azul-osc); color: #fff; padding: 28px 30px; text-align: center; border-bottom: 5px solid var(--naranja); }
+  .header h1 { font-size: 26px; margin-bottom: 8px; }
+  .header p { font-size: 14px; opacity: .92; }
+  .header .sub { font-size: 12px; margin-top: 8px; }
+  .form-section { padding: 26px 30px; background: var(--fondo); border-bottom: 2px solid var(--borde); }
+  h2 { color: var(--azul-osc); margin-bottom: 16px; font-size: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .form-group { margin-bottom: 16px; }
+  label.campo { display: block; font-weight: 600; color: var(--azul-osc); margin-bottom: 6px; font-size: 14px; }
+  input[type="text"], input[type="date"], select, textarea { width: 100%; padding: 9px 12px; border: 1px solid #cfd6df; border-radius: 6px; font-size: 14px; font-family: inherit; background: #fff; }
+  textarea { resize: vertical; min-height: 60px; }
+  .evaluation-section { padding: 26px 30px; }
+  .note { background: #fff7ed; border-left: 4px solid var(--naranja); padding: 14px 16px; border-radius: 6px; margin: 4px 0 18px; font-size: 13px; color: #7c2d12; line-height: 1.6; }
+  .section-title { font-size: 15px; font-weight: 700; color: #fff; background: var(--azul); padding: 11px 15px; border-radius: 6px; margin: 22px 0 12px; }
+  .section-title.parte1 { background: var(--naranja); }
+  .indicator { padding: 13px 15px; background: #fff; border: 1px solid var(--borde); border-radius: 6px; margin-bottom: 10px; }
+  .indicator.critical { border-left: 4px solid var(--rojo); background: #fef6f6; }
+  .indicator.na { background: #f3f4f6; color: var(--suave); }
+  .fila { display: flex; align-items: center; gap: 14px; }
+  .indicator-label { flex: 1; }
+  .indicator-label .text { font-size: 14px; }
+  .hint { font-size: 12px; color: var(--suave); margin-top: 4px; }
+  .critical-badge { display: inline-block; background: var(--rojo); color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-left: 8px; }
+  .na-badge { display: inline-block; background: var(--gris); color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-left: 8px; }
+  .checkbox-group { display: flex; gap: 12px; flex-shrink: 0; }
+  .checkbox-wrapper { display: flex; align-items: center; gap: 5px; }
+  .checkbox-wrapper label { font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+  input[type="radio"], input[type="checkbox"] { width: 17px; height: 17px; cursor: pointer; accent-color: var(--azul); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .dot.LL { background: var(--verde); } .dot.PC { background: var(--ambar); } .dot.NL { background: var(--rojo); } .dot.NA { background: var(--gris); }
+  .obs { margin-top: 8px; font-size: 13px; padding: 6px 10px; }
+  .p1-item { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border: 1px solid var(--borde); border-radius: 6px; margin-bottom: 8px; background: #fffaf5; font-size: 14px; }
+  .p1-item .apoya { font-size: 12px; color: var(--suave); }
+  .apoyo-badge { display: inline-block; background: var(--naranja); color: #fff; padding: 3px 9px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+  .caso-info { font-size: 13px; color: var(--azul-osc); margin-top: -4px; }
+  .results-section { padding: 26px 30px; background: var(--fondo); border-top: 2px solid var(--borde); }
+  .button-group { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  button { padding: 12px 28px; font-size: 14px; font-weight: 600; border: none; border-radius: 6px; cursor: pointer; }
+  .btn-calculate { background: var(--azul); color: #fff; }
+  .btn-reset { background: #e5e7eb; color: #374151; }
+  .btn-print { background: var(--naranja); color: #fff; }
+  .aviso { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 6px; background: #fef3c7; color: #78350f; font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .result-card { background: #fff; border-radius: 8px; padding: 16px; border-left: 4px solid var(--azul); }
+  .result-card.success { border-left-color: var(--verde); } .result-card.warning { border-left-color: var(--ambar); } .result-card.error { border-left-color: var(--rojo); }
+  .result-label { font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 4px; }
+  .result-value { font-size: 22px; font-weight: 700; color: var(--azul-osc); }
+  .approval-criteria { background: #fff; border: 2px solid var(--azul); border-radius: 8px; padding: 18px; }
+  .approval-criteria h3 { color: var(--azul-osc); font-size: 15px; margin-bottom: 10px; border-bottom: 2px solid var(--azul); padding-bottom: 8px; }
+  .criteria-item { padding: 6px 0; font-size: 14px; display: flex; gap: 8px; }
+  .criteria-item::before { content: "✓"; color: var(--verde); font-weight: bold; min-width: 18px; }
+  .criteria-item.failed::before { content: "✗"; color: var(--rojo); }
+  .verdict-box { margin-top: 18px; padding: 18px; border-radius: 8px; text-align: center; font-size: 16px; font-weight: 700; }
+  .verdict-box.conforme { background: #d1fae5; color: #065f46; border: 2px solid var(--verde); }
+  .verdict-box.no-conforme { background: #fee2e2; color: #7f1d1d; border: 2px solid var(--rojo); }
+  table.detalle { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 13px; background: #fff; }
+  table.detalle th { background: var(--azul-osc); color: #fff; padding: 8px; text-align: left; }
+  table.detalle td { border-bottom: 1px solid var(--borde); padding: 7px 8px; vertical-align: top; }
+  table.detalle td.res { font-weight: 700; text-align: center; width: 60px; }
+  .firmas { display: none; margin-top: 40px; grid-template-columns: 1fr 1fr; gap: 40px; font-size: 13px; }
+  .firmas div { border-top: 1px solid #333; padding-top: 6px; text-align: center; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border-radius: 0; }
+    .button-group, .aviso { display: none !important; }
+    .indicator, .p1-item, .result-card, tr { break-inside: avoid; }
+    .firmas { display: grid; }
+    .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (max-width: 760px) {
+    .form-row, .cards { grid-template-columns: 1fr; }
+    .fila { flex-direction: column; align-items: flex-start; }
+    .checkbox-group { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>SIMULACRO DE LA AC1 · SESIÓN 18</h1>
+    <p>CHECKLIST DE EVALUACIÓN - MANIPULACIÓN DEL DOM E INTERACTIVIDAD WEB</p>
+    <p class="sub">Práctica individual con el mismo instrumento de la AC1 · caso Lavacar Espuma Tica · 3 horas · miércoles 9 de diciembre de 2026</p>
+    <p class="sub">Instituto Nacional de Aprendizaje (INA) | CSTI12004 Programación web en el entorno cliente | Facilitador: Giovanni Antonio Coto Calderón</p>
+  </div>
+
+  <div class="form-section">
+    <h2>Información estudiantil</h2>
+    <div class="form-row">
+      <div class="form-group"><label class="campo" for="estudiante">Nombre del estudiante:</label>
+        <select id="estudiante"><option value="">— Seleccione —</option><option value="0">Almendarez Bárcenas Rosa del Socorro</option><option value="1">Alvarado Bianco Dilan Nataniel</option><option value="2">Barboza Paniagua Wallace Emersson</option><option value="3">Barrantes Calvo Liam Francisco</option><option value="4">Cantillo Mata Naomi</option><option value="5">Cárdenas Blandon Kevin Moisés</option><option value="6">Espinoza Villarreal Jafeth Manuel</option><option value="7">Godínez Chacón Guillermo de los Ángeles</option><option value="8">Guzmán Castro Elías</option><option value="9">Montero Contreras Greivin Eduardo</option><option value="10">Mora Acevedo Valery Shanay</option><option value="11">Ramírez Navarro Adrian Francisco</option><option value="12">Sánchez Jiménez Dayana</option><option value="13">Vargas Gutierrez Jennifer</option></select>
+        <div class="caso-info" id="caso-info"></div></div>
+      <div class="form-group"><label class="campo" for="fecha">Fecha de evaluación:</label><input type="date" id="fecha" value="2026-12-09"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="campo" for="cedula">Número de cédula:</label><input type="text" id="cedula" placeholder="Ej: 1-2345-6789"></div>
+      <div class="form-group"><label class="campo" for="oportunidad">Oportunidad de evaluación:</label>
+        <select id="oportunidad"><option value="1.ª">Simulacro (práctica)</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="campo" for="facilitador">Facilitador:</label><input type="text" id="facilitador" value="Giovanni Antonio Coto Calderón"></div>
+      <div class="form-group"><label class="campo" for="archivo">Archivo entregado:</label><input type="text" id="archivo" placeholder="Proyecto01_PrimerNombre_PrimerApellido.zip"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="campo" for="repositorio">URL del repositorio (repositorio_url.txt):</label><input type="text" id="repositorio" placeholder="https://github.com/…"></div>
+      <div class="form-group"><label class="campo" for="tiempo">Tiempo:</label><input type="text" id="tiempo" value="3 horas (el programa estima 5 horas)"></div>
+    </div>
+    <div class="form-group"><label class="campo" for="observaciones">Observaciones generales:</label><textarea id="observaciones" placeholder="Ingrese observaciones sobre la evaluación..."></textarea></div>
+  </div>
+
+  <div class="evaluation-section">
+    <h2>Evaluación de indicadores</h2>
+    <div class="note">
+      <strong>CRITERIOS DE APROBACIÓN:</strong><br>
+      ✓ Todos los indicadores críticos (*) DEBEN estar en "LO LOGRÓ".<br>
+      ✓ Máximo 2 indicadores pueden estar en "PENDIENTE DE CUMPLIMIENTO".<br>
+      ✓ Si 3 o más están en "PENDIENTE DE CUMPLIMIENTO", la calificación es "NO CONFORME".<br>
+      ✓ Los indicadores 33 y 34 (Web Workers) son <strong>N/A</strong>: el tema se vio la víspera de la prueba.<br>
+      ✓ La prueba de aceptación no tiene indicador propio: es evidencia para los indicadores que se señalan en cada paso. Al elegir a la persona estudiante se cargan los valores esperados de su caso.<br>
+      ✓ Para calificar más rápido, todo viene marcado de antemano como <strong>LO LOGRÓ</strong> (y los pasos de la prueba, marcados): cambie solo lo que no se cumpla.
+    </div>
+
+    <div class="section-title parte1">PRUEBA DE ACEPTACIÓN DEL CASO (evidencia de apoyo · localStorage vacío al empezar)</div>
+    <div id="parte1"><div class="p1-item">Seleccione a la persona estudiante para ver los valores esperados de su caso.</div></div>
+
+    <div class="section-title">POR DESEMPEÑO</div>
+    <div id="desempeno"></div>
+
+    <div class="section-title">POR PRODUCTO</div>
+    <div id="producto"></div>
+  </div>
+
+  <div class="results-section">
+    <div class="button-group">
+      <button class="btn-calculate" onclick="calcularResultados()">CALCULAR RESULTADOS</button>
+      <button class="btn-reset" onclick="reiniciarFormulario()">REINICIAR</button>
+      <button class="btn-print" onclick="window.print()">IMPRIMIR</button>
+    </div>
+    <div class="aviso" id="aviso"></div>
+
+    <div id="resultados" style="display:none; margin-top: 26px;">
+      <h2>Resultados de la evaluación</h2>
+      <div class="cards">
+        <div class="result-card"><div class="result-label">Indicadores evaluados</div><div class="result-value" id="total-ind">0</div></div>
+        <div class="result-card success"><div class="result-label">Lo logró (LL)</div><div class="result-value" id="count-ll">0</div></div>
+        <div class="result-card warning"><div class="result-label">Pendiente (PC)</div><div class="result-value" id="count-pc">0</div></div>
+        <div class="result-card error"><div class="result-label">No lo logró (NL)</div><div class="result-value" id="count-nl">0</div></div>
+      </div>
+      <div class="approval-criteria">
+        <h3>VERIFICACIÓN DE CRITERIOS DE APROBACIÓN</h3>
+        <div class="criteria-item" id="criteria-1">Todos los indicadores críticos (*) en "LO LOGRÓ"</div>
+        <div class="criteria-item" id="criteria-2">Máximo 2 indicadores en "PENDIENTE DE CUMPLIMIENTO"</div>
+      </div>
+      <div id="verdict" class="verdict-box"></div>
+      <table class="detalle" id="detalle">
+        <thead><tr><th>Indicador</th><th>Resultado</th><th>Observación</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="firmas"><div>Firma de la persona docente</div><div>Firma de la persona estudiante</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Casos de la AC1 (un negocio por estudiante) y valores esperados de la prueba de aceptación
+  // (obtenidos ejecutando la solución de referencia en Chromium)
+  const CASOS = [{"nn":"S18","est":"Almendarez Bárcenas Rosa del Socorro","negocio":"Lavacar Espuma Tica","rubro":"lavacar","carpeta":"espuma-tica","datos":"servicios","zip":"Simulacro_Rosa_Almendarez.zip","apoyo":true,"prueba":[["Abrir con Live Server: 8 elementos, «Lavado completo» de primero con ★ Recomendado · «6 disponibles · promedio ₡11 333»","P5, P23, P24, P28, P29"],["Filtro «Encerado»: «2 disponibles · promedio ₡13 500»","P26, P29"],["Nombre «An»: botón Registrar deshabilitado y campo en rojo","P16, P25"],["Ana Mora · Lavado completo · cantidad 3 · Aromatizante: «Total estimado: ₡19 900»","P15, P16, P26"],["Luis Soto · Lavado sencillo · cantidad 1 · sin extra: total ₡4 000","P15, P18, P19"],["F5: siguen «Ana Mora · 3 × Lavado completo · ₡19 900 · 9/12/2026» y «Luis Soto · 1 × Lavado sencillo · ₡4 000 · 9/12/2026»","P17, P27, P28"],["Guardar mi ubicación: «Ubicación guardada: …» y se mantiene al recargar","P30, P31, P32"]]},{"nn":"S18","est":"Alvarado Bianco Dilan Nataniel","negocio":"Lavacar Espuma Tica","rubro":"lavacar","carpeta":"espuma-tica","datos":"servicios","zip":"Simulacro_Dilan_Alvarado.zip","apoyo":true,"prueba":[["Abrir con Live Server: 8 elementos, «Lavado completo» de primero con ★ Recomendado · «6 disponibles · promedio ₡11 333»","P5, P23, P24, P28, P29"],["Filtro «Encerado»: «2 disponibles · promedio ₡13 500»","P26, P29"],["Nombre «An»: botón Registrar deshabilitado y campo en rojo","P16, P25"],["Ana Mora · Lavado completo · cantidad 3 · Aromatizante: «Total estimado: ₡19 900»","P15, P16, P26"],["Luis Soto · Lavado sencillo · cantidad 1 · sin extra: total ₡4 000","P15, P18, P19"],["F5: siguen «Ana Mora · 3 × Lavado completo · ₡19 900 · 9/12/2026» y «Luis Soto · 1 × Lavado sencillo · ₡4 000 · 9/12/2026»","P17, P27, P28"],["Guardar mi ubicación: «Ubicación guardada: …» y se mantiene al recargar","P30, P31, P32"]]},{"nn":"S18","est":"Barboza Paniagua Wallace Emersson","negocio":"Lavacar Espuma Tica","rubro":"lavacar","carpeta":"espuma-tica","datos":"servicios","zip":"Simulacro_Wallace_Barboza.zip","apoyo":true,"prueba":[["Abrir con Live Server: 8 elementos, «Lavado completo» de primero con ★ Recomendado · «6 disponibles · promedio ₡11 333»","P5, P23, P24, P28, P29"],["Filtro «Encerado»: «2 disponibles · promedio ₡13 500»","P26, P29"],["Nombre «An»: botón Registrar deshabilitado y campo en rojo","P16, P25"],["Ana Mora · Lavado completo · cantidad 3 · Aromatizante: «Total estimado: ₡19 900»","P15, P16, P26"],["Luis Soto · Lavado sencillo · cantidad 1 · sin extra: total ₡4 000","P15, P18, P19"],["F5: siguen «Ana Mora · 3 × Lavado completo · ₡19 900 · 9/12/2026» y «Luis Soto · 1 × Lavado sencillo · ₡4 000 · 9/12/2026»","P17, P27, P28"],["Guardar mi ubicación: «Ubicación guardada: …» y se mantiene al recargar","P30, P31, P32"]]},{"nn":"S18","est":"Barrantes Calvo Liam Francisco","negocio":"Lavacar Espuma Tica","rubro":"lavacar","carpeta":"espuma-tica","datos":"servicios","zip":"Simulacro_Liam_Barrantes.zip","apoyo":true,"prueba":[["Abrir con Live Server: 8 elementos, «Lavado completo» de primero con ★ Recomendado · «6 disponibles · promedio ₡11 333»","P5, P23, P24, P28, P29"],["Filtro «Encerado»: «2 disponibles · promedio ₡13 500»","P26, P29"],["Nombre «An»: botón Registrar deshabilitado y campo en rojo","P16, P25"],["Ana Mora · Lavado completo · cantidad 3 · Aromatizante: «Total estimado: ₡19 900»","P15, P16, P26"],["Luis Soto · Lavado sencillo · cantidad 1 · sin extra: total ₡4 000","P15, P18, P19"],["F5: siguen «Ana Mora · 3 × Lavado completo · ₡19 900 · 9/12/2026» y «Luis Soto · 1 × Lavado sencillo · ₡4 000 · 9/12/2026»","P17, P27, P28"],["Guardar mi ubicación: «Ubicación guardada: …» y se mantiene al recargar","P30, P31, P32"]]},{"nn":"S18","est":"Cantillo Mata Naomi","negocio":"Lavacar Espuma Tica","rubro":"lavacar","carpeta":"espuma-tica","datos":"servicios","zip":"Simulacro_Naomi_Cantillo.zip","apoyo":true,"prueba":[["Abrir con Live Server: 8 elementos, «Lavado completo» de primero con ★ Recomendado · «6 disponibles · promedio ₡11 333»","P5, P23, P24, P28, P29"],["Filtro «Encerado»: «2 disponibles · promedio ₡13 500»","P26, P29"],["Nombre «An»: botón Registrar deshabilitado y campo en rojo","P16, P25"],["Ana Mora · Lavado completo · cantidad 3 · Aromatizante: «Total estimado: ₡19 900»","P15, P16, P26"],["Luis Soto · Lavado sencillo · cantidad 1 · sin extra: total ₡4 000","P15, P18, P19"],["F5: siguen «Ana Mora · 3 × Lavado completo · ₡19 900 · 9/12/2026» y «Luis Soto · 1 × Lavado sencillo · ₡4 000 · 9/12/2026»","P17, P27, P28"],["Guardar mi ubicación: «Ubicación guardada: …» y se mantiene al recargar","P30, P31, P32"]]},{"nn":"S18","est":"Cárdenas Blandon Kevin Moisés","negocio":"Lavacar Espuma Tica","rubro":"lavacar","carpeta":"espuma-tica","datos":"servicios","zip":"Simulacro_Kevin_Cardenas.zip","apoyo":true,"prueba":[["Abrir con Live Server: 8 elementos, «Lavado completo» de primero con ★ Recomendado · «6 disponibles · promedio ₡11 333»","P5, P23, P24, P28, P29"],["Filtro «Encerado»: «2 disponibles · promedio ₡13 500»","P26, P29"],["Nombre «An»: botón Registrar deshabilitado y campo en rojo","P16, P25"],["Ana Mora · Lavado completo · cantidad 3 · Aromatizante: «Total estimado: ₡19 900»","P15, P16, P26"],["Luis Soto · Lavado sencillo · cantidad 1 · sin extra: total ₡4 000","P15, P18, P19"],["F5: siguen «Ana Mora · 3 × Lavado completo · ₡19 900 · 9/12/2026» y «Luis Soto · 1 × Lavado sencillo · ₡4 000 · 9/12/2026»","P17, P27, P28"],["Guardar mi ubicación: «Ubicación guardada: …» y se mantiene al recargar","P30, P31, P32"]]},{"nn":"S18","est":"Espinoza Villarreal Jafeth Manuel","negocio":"Lavacar Espuma Tica","rubro":"lavacar","carpeta":"espuma-tica","datos":"servicios","zip":"Simulacro_Jafeth_Espinoza.zip","apoyo":true,"prueba":[["Abrir con Live Server: 8 elementos, «Lavado completo» de primero con ★ Recomendado · «6 disponibles · promedio ₡11 333»","P5, P23, P24, P28, P29"],["Filtro «Encerado»: «2 disponibles · promedio ₡13 500»","P26, P29"],["Nombre «An»: botón Registrar deshabilitado y campo en rojo","P16, P25"],["Ana Mora · Lavado completo · cantidad 3 · Aromatizante: «Total estimado: ₡19 900»","P15, P16, P26"],["Luis Soto · Lavado sencillo · cantidad 1 · sin extra: total ₡4 000","P15, P18, P19"],["F5: siguen «Ana Mora · 3 × Lavado completo · ₡19 900 · 9/12/2026» y «Luis Soto · 1 × Lavado sencillo · ₡4 000 · 9/12/2026»","P17, P27, P28"],["Guardar mi ubicación: «Ubicación guardada: …» y se mantiene al recargar","P30, P31, P32"]]},{"nn":"S18","est":"Godínez Chacón Guillermo de los Ángeles","negocio":"Lavacar Espuma Tica","rubro":"lavacar","carpeta":"espuma-tica","datos":"servicios","zip":"Simulacro_Guillermo_Godinez.zip","apoyo":true,"prueba":[["Abrir con Live Server: 8 elementos, «Lavado completo» de primero con ★ Recomendado · «6 disponibles · promedio ₡11 333»","P5, P23, P24, P28, P29"],["Filtro «Encerado»: «2 disponibles · promedio ₡13 500»","P26, P29"],["Nombre «An»: botón Registrar deshabilitado y campo en rojo","P16, P25"],["Ana Mora · Lavado completo · cantidad 3 · Aromatizante: «Total estimado: ₡19 900»","P15, P16, P26"],["Luis Soto · Lavado sencillo · cantidad 1 · sin extra: total ₡4 000","P15, P18, P19"],["F5: siguen «Ana Mora · 3 × Lavado completo · ₡19 900 · 9/12/2026» y «Luis Soto · 1 × Lavado sencillo · ₡4 000 · 9/12/2026»","P17, P27, P28"],["Guardar mi ubicación: «Ubicación guardada: …» y se mantiene al recargar","P30, P31, P32"]]},{"nn":"S18","est":"Guzmán Castro Elías","negocio":"Lavacar Espuma Tica","rubro":"lavacar","carpeta":"espuma-tica","datos":"servicios","zip":"Simulacro_Elias_Guzman.zip","apoyo":true,"prueba":[["Abrir con Live Server: 8 elementos, «Lavado completo» de primero con ★ Recomendado · «6 disponibles · promedio ₡11 333»","P5, P23, P24, P28, P29"],["Filtro «Encerado»: «2 disponibles · promedio ₡13 500»","P26, P29"],["Nombre «An»: botón Registrar deshabilitado y campo en rojo","P16, P25"],["Ana Mora · Lavado completo · cantidad 3 · Aromatizante: «Total estimado: ₡19 900»","P15, P16, P26"],["Luis Soto · Lavado sencillo · cantidad 1 · sin extra: total ₡4 000","P15, P18, P19"],["F5: siguen «Ana Mora · 3 × Lavado completo · ₡19 900 · 9/12/2026» y «Luis Soto · 1 × Lavado sencillo · ₡4 000 · 9/12/2026»","P17, P27, P28"],["Guardar mi ubicación: «Ubicación guardada: …» y se mantiene al recargar","P30, P31, P32"]]},{"nn":"S18","est":"Montero Contreras Greivin Eduardo","negocio":"Lavacar Espuma Tica","rubro":"lavacar","carpeta":"espuma-tica","datos":"servicios","zip":"Simulacro_Greivin_Montero.zip","apoyo":true,"prueba":[["Abrir con Live Server: 8 elementos, «Lavado completo» de primero con ★ Recomendado · «6 disponibles · promedio ₡11 333»","P5, P23, P24, P28, P29"],["Filtro «Encerado»: «2 disponibles · promedio ₡13 500»","P26, P29"],["Nombre «An»: botón Registrar deshabilitado y campo en rojo","P16, P25"],["Ana Mora · Lavado completo · cantidad 3 · Aromatizante: «Total estimado: ₡19 900»","P15, P16, P26"],["Luis Soto · Lavado sencillo · cantidad 1 · sin extra: total ₡4 000","P15, P18, P19"],["F5: siguen «Ana Mora · 3 × Lavado completo · ₡19 900 · 9/12/2026» y «Luis Soto · 1 × Lavado sencillo · ₡4 000 · 9/12/2026»","P17, P27, P28"],["Guardar mi ubicación: «Ubicación guardada: …» y se mantiene al recargar","P30, P31, P32"]]},{"nn":"S18","est":"Mora Acevedo Valery Shanay","negocio":"Lavacar Espuma Tica","rubro":"lavacar","carpeta":"espuma-tica","datos":"servicios","zip":"Simulacro_Valery_Mora.zip","apoyo":true,"prueba":[["Abrir con Live Server: 8 elementos, «Lavado completo» de primero con ★ Recomendado · «6 disponibles · promedio ₡11 333»","P5, P23, P24, P28, P29"],["Filtro «Encerado»: «2 disponibles · promedio ₡13 500»","P26, P29"],["Nombre «An»: botón Registrar deshabilitado y campo en rojo","P16, P25"],["Ana Mora · Lavado completo · cantidad 3 · Aromatizante: «Total estimado: ₡19 900»","P15, P16, P26"],["Luis Soto · Lavado sencillo · cantidad 1 · sin extra: total ₡4 000","P15, P18, P19"],["F5: siguen «Ana Mora · 3 × Lavado completo · ₡19 900 · 9/12/2026» y «Luis Soto · 1 × Lavado sencillo · ₡4 000 · 9/12/2026»","P17, P27, P28"],["Guardar mi ubicación: «Ubicación guardada: …» y se mantiene al recargar","P30, P31, P32"]]},{"nn":"S18","est":"Ramírez Navarro Adrian Francisco","negocio":"Lavacar Espuma Tica","rubro":"lavacar","carpeta":"espuma-tica","datos":"servicios","zip":"Simulacro_Adrian_Ramirez.zip","apoyo":true,"prueba":[["Abrir con Live Server: 8 elementos, «Lavado completo» de primero con ★ Recomendado · «6 disponibles · promedio ₡11 333»","P5, P23, P24, P28, P29"],["Filtro «Encerado»: «2 disponibles · promedio ₡13 500»","P26, P29"],["Nombre «An»: botón Registrar deshabilitado y campo en rojo","P16, P25"],["Ana Mora · Lavado completo · cantidad 3 · Aromatizante: «Total estimado: ₡19 900»","P15, P16, P26"],["Luis Soto · Lavado sencillo · cantidad 1 · sin extra: total ₡4 000","P15, P18, P19"],["F5: siguen «Ana Mora · 3 × Lavado completo · ₡19 900 · 9/12/2026» y «Luis Soto · 1 × Lavado sencillo · ₡4 000 · 9/12/2026»","P17, P27, P28"],["Guardar mi ubicación: «Ubicación guardada: …» y se mantiene al recargar","P30, P31, P32"]]},{"nn":"S18","est":"Sánchez Jiménez Dayana","negocio":"Lavacar Espuma Tica","rubro":"lavacar","carpeta":"espuma-tica","datos":"servicios","zip":"Simulacro_Dayana_Sanchez.zip","apoyo":true,"prueba":[["Abrir con Live Server: 8 elementos, «Lavado completo» de primero con ★ Recomendado · «6 disponibles · promedio ₡11 333»","P5, P23, P24, P28, P29"],["Filtro «Encerado»: «2 disponibles · promedio ₡13 500»","P26, P29"],["Nombre «An»: botón Registrar deshabilitado y campo en rojo","P16, P25"],["Ana Mora · Lavado completo · cantidad 3 · Aromatizante: «Total estimado: ₡19 900»","P15, P16, P26"],["Luis Soto · Lavado sencillo · cantidad 1 · sin extra: total ₡4 000","P15, P18, P19"],["F5: siguen «Ana Mora · 3 × Lavado completo · ₡19 900 · 9/12/2026» y «Luis Soto · 1 × Lavado sencillo · ₡4 000 · 9/12/2026»","P17, P27, P28"],["Guardar mi ubicación: «Ubicación guardada: …» y se mantiene al recargar","P30, P31, P32"]]},{"nn":"S18","est":"Vargas Gutierrez Jennifer","negocio":"Lavacar Espuma Tica","rubro":"lavacar","carpeta":"espuma-tica","datos":"servicios","zip":"Simulacro_Jennifer_Vargas.zip","apoyo":true,"prueba":[["Abrir con Live Server: 8 elementos, «Lavado completo» de primero con ★ Recomendado · «6 disponibles · promedio ₡11 333»","P5, P23, P24, P28, P29"],["Filtro «Encerado»: «2 disponibles · promedio ₡13 500»","P26, P29"],["Nombre «An»: botón Registrar deshabilitado y campo en rojo","P16, P25"],["Ana Mora · Lavado completo · cantidad 3 · Aromatizante: «Total estimado: ₡19 900»","P15, P16, P26"],["Luis Soto · Lavado sencillo · cantidad 1 · sin extra: total ₡4 000","P15, P18, P19"],["F5: siguen «Ana Mora · 3 × Lavado completo · ₡19 900 · 9/12/2026» y «Luis Soto · 1 × Lavado sencillo · ₡4 000 · 9/12/2026»","P17, P27, P28"],["Guardar mi ubicación: «Ubicación guardada: …» y se mantiene al recargar","P30, P31, P32"]]}];
+  // Indicadores oficiales del instrumento de la AC1 (programa CSTI12004)
+  const DESEMPENO = [{"n":1,"t":"Atiende situaciones del desarrollo del trabajo investigando etiquetas y sus atributos para la solución del proyecto.","h":"Resuelve por su cuenta con la consola (F12) y la documentación; usa los ids y clases del HTML y CSS entregados."},{"n":2,"t":"Escucha atentamente las opiniones de las demás personas.","h":"Atiende las indicaciones de la persona docente durante la prueba."},{"n":3,"t":"Se comunica y trata de forma amable a las demás personas.","h":"Trato respetuoso durante la prueba."},{"n":4,"t":"Maneja el tiempo y tareas conforme lo planificado.","h":"Avanza por requisitos (R1 a R7) y entrega dentro de las 3 horas."},{"n":5,"t":"Es ordenado en la elaboración del código.","h":"Secciones comentadas, indentación uniforme y funciones en un orden lógico."}];
+  const PRODUCTO = [{"n":1,"t":"Estructuras de carpetas elaborada según las especificaciones.","h":"Carpeta del caso con css/, data/ y js/ (registro.js, app.js, worker.js) y repositorio_url.txt. (R1)"},{"n":2,"t":"Archivos javascript enlazados en cada una de las páginas web creadas.","h":"index.html enlaza registro.js y luego app.js antes de </body>. (R1)"},{"n":3,"t":"La sintaxis validada según el estándar vigente.","h":"La consola (F12) no muestra errores de sintaxis ni archivos no encontrados (404). (R8)"},{"n":4,"t":"Rutas relativas establecidas conforme el estándar vigente.","h":"css/estilos.css, data/….json y js/worker.js con rutas relativas. (R1)"},{"n":5,"c":true,"t":"Páginas web funcionando según los requerimientos establecidos.","h":"La prueba de aceptación completa da los valores esperados del caso. (R1 a R7)"},{"n":6,"t":"Comentarios descriptivos incorporados según la lógica empleada.","h":"Comentarios por sección y en cada función y método. (R8)"},{"n":7,"t":"Variables declaradas de acuerdo con su funcionalidad y el tipo de datos adecuado.","h":"let solo para lo que cambia (catalogo, registros); cantidad convertida a número. (R2 a R6)"},{"n":8,"t":"Constantes declaradas de acuerdo con su funcionalidad y tipo de datos adecuado.","h":"const para elementos del DOM, claves de localStorage y reglas: PRECIO_EXTRA, CANTIDAD_DESCUENTO, PORCENTAJE_DESCUENTO. (R2)"},{"n":9,"t":"Comparaciones lógicas programadas conforme los requerimientos técnicos.","h":"cantidad >= mínimo, nombre de 3 letras o más, === en find/filter, revisión de null en getItem. (R2, R5, R6)"},{"n":10,"t":"Sentencias de flujo de control y condicionales programadas conforme la lógica requerida y sintaxis según el estándar vigente.","h":"if/else (descuento, agotado, destacado), switch de categorías, for…of en el catálogo y en el worker. (R2, R3)"},{"n":11,"t":"Funciones programadas según los requerimientos establecidos.","h":"mostrarCatalogo, llenarSelect, revisarFormulario, mostrarRegistros, guardar y cargar, mostrarUbicacion. (R3 a R7)"},{"n":12,"t":"Funciones programadas según la sintaxis del estándar vigente.","h":"Declaraciones y funciones flecha bien escritas, con return donde corresponde."},{"n":13,"t":"Funciones llamadas conforme los requerimientos técnicos y los parámetros establecidos.","h":"new Registro(cliente, item, cantidad, extra), mostrarUbicacion(u), mostrarCatalogo() en change."},{"n":14,"t":"Operadores matemáticos, lógicos, aritméticos empleados según el lenguaje de programación.","h":"* − + / en totales y promedios; >=, &&, ||, ! en validaciones."},{"n":15,"t":"Operaciones ejecutadas de forma correcta.","h":"Subtotal, descuento redondeado y extra; promedio del catálogo y estadísticas del worker. (R2, R4)"},{"n":16,"t":"Valores solicitados por pantalla conforme los requerimientos técnicos.","h":"Lee nombre (trim), opción del select, cantidad y casilla del formulario. (R5)"},{"n":17,"t":"Formatos aplicados según el tipo de dato solicitado en pantalla. (Fechas, número, texto)","h":"Colones con toLocaleString(\"es-CR\"); fecha con toLocaleDateString / toLocaleString. (R2, R7)"},{"n":18,"t":"Objetos declarados según el estándar vigente.","h":"class Registro con constructor y this; objetos { lat, lng, fecha } y del worker. (R2)"},{"n":19,"t":"Métodos de objetos declarados conforme las especificaciones técnicas y lógica de programación.","h":"subtotal(), descuento(), total() y resumen() en la clase Registro. (R2)"},{"n":20,"t":"Funciones de conversión de datos empleadas conforme los requerimientos técnicos.","h":"Number(cantidad), JSON.stringify / JSON.parse, toFixed(4) en coordenadas. (R2, R6, R7)"},{"n":21,"t":"Elementos, clases y recursos nombrados de manera descriptiva y concisa.","h":"Nombres claros para variables, funciones y la clase. (R8)"},{"n":22,"t":"Proyecto publicado en un sistema de manejo de versiones y se evidencia el uso de versiones.","h":"repositorio_url.txt válido; 5 commits o más, con mensajes claros, hechos durante la prueba. (R1)"},{"n":23,"c":true,"t":"Funcionamiento de páginas(s) web modificado en ejecución por medio del DOM según los requerimientos establecidos.","h":"JavaScript llena el catálogo, el select y el historial, y escribe resumen, estimado, estadísticas y ubicación. (R3 a R7)"},{"n":24,"t":"Posicionamiento de elementos modificados en ejecución por medio del DOM según los requerimientos establecidos.","h":"El destacado va de primero (prepend) con la clase destacado; los agotados llevan la clase agotado. (R3)"},{"n":25,"t":"Estado de objetos de páginas(s) web modificado en ejecución por medio del DOM según los requerimientos establecidos.","h":"enviar.disabled según la validez; clase error en el nombre; reset del formulario. (R5)"},{"n":26,"c":true,"t":"Eventos programados según los requerimientos establecidos.","h":"change (filtro, item, extra), input (nombre, cantidad), submit con preventDefault, click (estadísticas, ubicar). (R4 a R7)"},{"n":27,"t":"Estructuras JSON declaradas según los requerimientos establecidos.","h":"Usa la estructura del JSON entregado; el historial se guarda como vector JSON en localStorage. (R3, R6)"},{"n":28,"c":true,"t":"Recolección de datos funcionado en las estructuras JSON creadas.","h":"fetch + then + respuesta.json(); JSON.parse del historial al cargar y map a Registro. (R3, R6)"},{"n":29,"c":true,"t":"Búsquedas de datos funcionando en las estructuras JSON creadas.","h":"find (destacado y elemento elegido), filter (categoría y disponibles) y reduce (suma). (R3, R4)"},{"n":30,"t":"Objeto navigator incorporado en la solución desarrollada.","h":"navigator.geolocation, revisando \"geolocation\" in navigator. (R7)"},{"n":31,"t":"Propiedades del objeto navigator configuradas conforme la funcionalidad solicitada.","h":"getCurrentPosition con función de éxito y de error; coords.latitude y coords.longitude. (R7)"},{"n":32,"t":"Datos de geolocalización almacenados de forma local.","h":"El objeto { lat, lng, fecha } queda en localStorage y se muestra al recargar. (R7)"},{"n":33,"na":true,"t":"Web workers incorporados en la solución desarrollada."},{"n":34,"na":true,"t":"Propiedades y atributos de los web workers establecidos conforme los requerimientos establecidos."}];
+  const OPCIONES = [["LL", "LO LOGRÓ"], ["PC", "PENDIENTE"], ["NL", "NO LOGRÓ"], ["NA", "N/A"]];
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  function htmlIndicador(pref, ind) {
+    const id = pref + ind.n;
+    const clase = "indicator" + (ind.c ? " critical" : "") + (ind.na ? " na" : "");
+    const badge = ind.c ? '<span class="critical-badge">CRÍTICO *</span>' : (ind.na ? '<span class="na-badge">NO APLICA · Web Workers</span>' : "");
+    const radios = OPCIONES.map(([v, txt]) => {
+      const marcado = (ind.na && v === "NA") || (!ind.na && v === "LL") ? " checked" : "";  // por defecto: LO LOGRÓ
+      const bloqueado = ind.na ? " disabled" : "";
+      return `<div class="checkbox-wrapper"><input type="radio" name="${id}" value="${v}" id="${id}-${v}"${marcado}${bloqueado}><label for="${id}-${v}"><span class="dot ${v}"></span>${txt}</label></div>`;
+    }).join("");
+    const pista = ind.na ? '<div class="hint">El tema se vio la víspera de la prueba (S18): no se evalúa en esta AC.</div>' : `<div class="hint">Qué revisar: ${esc(ind.h)}</div>`;
+    const obs = ind.na ? "" : `<input type="text" class="obs" id="${id}-obs" placeholder="Observación (opcional)">`;
+    return `<div class="${clase}"><div class="fila"><div class="indicator-label"><div class="text">${ind.n}. ${esc(ind.t)}${badge}</div>${pista}</div><div class="checkbox-group">${radios}</div></div>${obs}</div>`;
+  }
+
+  function casoActual() {
+    const i = document.getElementById("estudiante").value;
+    return i === "" ? null : CASOS[Number(i)];
+  }
+
+  function mostrarCaso() {
+    const c = casoActual();
+    const info = document.getElementById("caso-info");
+    const p1 = document.getElementById("parte1");
+    if (!c) {
+      info.innerHTML = "";
+      p1.innerHTML = '<div class="p1-item">Seleccione a la persona estudiante para ver los valores esperados de su caso.</div>';
+      return;
+    }
+    info.innerHTML = `Simulacro · <strong>${esc(c.negocio)}</strong> (${esc(c.rubro)}) · carpeta ${c.carpeta}/ · data/${c.datos}.json` +
+      "";
+    document.getElementById("archivo").value = c.zip;
+    p1.innerHTML = c.prueba.map(([t, apoya], k) =>
+      `<label class="p1-item"><input type="checkbox" id="pa${k}" checked><span>${k + 1}. ${esc(t)}<br><span class="apoya">Apoya ${apoya}.</span></span></label>`).join("");
+  }
+
+  document.getElementById("estudiante").addEventListener("change", mostrarCaso);
+  document.getElementById("desempeno").innerHTML = DESEMPENO.map((x) => htmlIndicador("d", x)).join("");
+  document.getElementById("producto").innerHTML = PRODUCTO.map((x) => htmlIndicador("p", x)).join("");
+
+  function valor(id) {
+    const s = document.querySelector(`input[name="${id}"]:checked`);
+    return s ? s.value : null;
+  }
+
+  function calcularResultados() {
+    const aviso = document.getElementById("aviso");
+    const c = casoActual();
+    if (!c) {
+      aviso.style.display = "block";
+      aviso.textContent = "Seleccione a la persona estudiante.";
+      aviso.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    const todos = [...DESEMPENO.map((x) => ({ ...x, id: "d" + x.n, grupo: "Desempeño" })), ...PRODUCTO.map((x) => ({ ...x, id: "p" + x.n, grupo: "Producto" }))];
+    const faltan = todos.filter((x) => !valor(x.id)).map((x) => (x.grupo === "Desempeño" ? "D" : "P") + x.n);
+    if (faltan.length) {
+      aviso.style.display = "block";
+      aviso.textContent = "Falta calificar: " + faltan.join(", ") + ".";
+      aviso.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    aviso.style.display = "none";
+    let ll = 0, pc = 0, nl = 0, criticosOk = true;
+    const filas = [];
+    todos.forEach((x) => {
+      const v = valor(x.id);
+      if (v === "LL") ll++;
+      if (v === "PC") pc++;
+      if (v === "NL") nl++;
+      if (x.c && v !== "LL" && v !== "NA") criticosOk = false;
+      const obs = document.getElementById(x.id + "-obs");
+      filas.push(`<tr><td>${x.grupo} ${x.n}. ${esc(x.t)}${x.c ? " <strong>(crítico)</strong>" : ""}</td><td class="res">${v}</td><td>${obs ? esc(obs.value) : "No aplica: Web Workers"}</td></tr>`);
+    });
+    const marcados = c.prueba.filter((p, k) => document.getElementById("pa" + k).checked).length;
+    const fallidos = c.prueba.filter((p, k) => !document.getElementById("pa" + k).checked).map(([t]) => "No cumple: " + esc(t));
+    filas.unshift(`<tr><td>Prueba de aceptación · Simulacro ${esc(c.negocio)} (evidencia de apoyo)</td><td class="res">${marcados}/${c.prueba.length}</td><td>${fallidos.join("<br>") || "Todos los pasos dan los valores esperados."}</td></tr>`);
+
+    const pcOk = pc <= 2;
+    const conforme = criticosOk && pcOk;
+    document.getElementById("resultados").style.display = "block";
+    document.getElementById("total-ind").textContent = ll + pc + nl;
+    document.getElementById("count-ll").textContent = ll;
+    document.getElementById("count-pc").textContent = pc;
+    document.getElementById("count-nl").textContent = nl;
+    document.getElementById("criteria-1").classList.toggle("failed", !criticosOk);
+    document.getElementById("criteria-2").classList.toggle("failed", !pcOk);
+    const nombre = esc(c.est);
+    const op = document.getElementById("oportunidad").value;
+    const v = document.getElementById("verdict");
+    if (conforme) {
+      v.className = "verdict-box conforme";
+      v.innerHTML = `✓ SIMULACRO AC1: <strong>CONFORME</strong><br><span style="font-size:14px; display:block; margin-top:8px;">${nombre} cumple los criterios de aprobación.</span>`;
+    } else {
+      let razon = "";
+      if (!criticosOk) razon += 'No todos los indicadores críticos están en "LO LOGRÓ". ';
+      if (!pcOk) razon += `Más de 2 indicadores en "PENDIENTE DE CUMPLIMIENTO" (${pc}). `;
+      const sigue = "Es una práctica: repase los indicadores marcados antes de la AC N.º 1 del jueves.";
+      v.className = "verdict-box no-conforme";
+      v.innerHTML = `✗ SIMULACRO AC1: <strong>NO CONFORME</strong><br><span style="font-size:14px; display:block; margin-top:8px;">Razón: ${razon}<br>${sigue}</span>`;
+    }
+    document.querySelector("#detalle tbody").innerHTML = filas.join("");
+    document.getElementById("resultados").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function reiniciarFormulario() {
+    if (!confirm("¿Desea reiniciar el formulario? Todo vuelve a LO LOGRÓ y se borran los datos ingresados.")) return;
+    document.querySelectorAll('input[type="radio"]:not([disabled])').forEach((r) => (r.checked = r.value === "LL"));
+    document.querySelectorAll(".obs").forEach((o) => (o.value = ""));
+    ["cedula", "archivo", "repositorio", "observaciones"].forEach((id) => (document.getElementById(id).value = ""));
+    document.getElementById("estudiante").value = "";
+    mostrarCaso();
+    document.getElementById("resultados").style.display = "none";
+    document.getElementById("aviso").style.display = "none";
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>

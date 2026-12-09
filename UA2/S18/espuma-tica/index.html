@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lavacar Espuma Tica</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Lavacar Espuma Tica</h1>
+    <p>Lavacar · Sistema de citas</p>
+  </header>
+  <main>
+    <!-- 1. Catálogo: se llena con JavaScript desde data/servicios.json -->
+    <section id="catalogo">
+      <h2>Nuestros servicios</h2>
+      <label for="filtro">Mostrar:</label>
+      <select id="filtro">
+        <option value="todos">Todos</option>
+        <option value="lavado">Lavado</option>
+        <option value="encerado">Encerado</option>
+        <option value="interior">Interiores</option>
+      </select>
+      <ul id="lista-catalogo"></ul>
+      <p id="resumen-catalogo">Cargando servicios…</p>
+    </section>
+
+    <!-- 2. Formulario para registrar una cita -->
+    <section id="registro">
+      <h2>Registrar cita</h2>
+      <form id="formulario">
+        <label for="cliente">Nombre de la persona cliente</label>
+        <input type="text" id="cliente" placeholder="Mínimo 3 letras">
+        <label for="item">Servicio</label>
+        <select id="item"></select>
+        <label for="cantidad">Cantidad</label>
+        <input type="number" id="cantidad" min="1" value="1">
+        <label class="casilla">
+          <input type="checkbox" id="extra"> Aromatizante (+₡1 000)
+        </label>
+        <p id="estimado">Total estimado: ₡0</p>
+        <button type="submit" id="enviar">Registrar</button>
+      </form>
+    </section>
+
+    <!-- 3. Historial: citas guardadas en localStorage -->
+    <section id="historial">
+      <h2>Citas registradas</h2>
+      <ul id="lista-registros"></ul>
+    </section>
+
+    <!-- 4. Ubicación de la persona usuaria -->
+    <section id="ubicacion">
+      <h2>Mi ubicación</h2>
+      <button type="button" id="ubicar">Guardar mi ubicación</button>
+      <p id="texto-ubicacion">Sin ubicación guardada.</p>
+    </section>
+  </main>
+  <!-- Enlace aquí sus archivos JavaScript -->
+</body>
+</html>

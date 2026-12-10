@@ -1,0 +1,21 @@
+{
+  "negocio": "Taller Motor Sano",
+  "servicios": [
+    { "codigo": "MS-01", "nombre": "Cambio de aceite", "categoria": "revision",
+      "precio": 28000, "disponible": true, "destacado": true },
+    { "codigo": "MS-02", "nombre": "Preparación para RTV", "categoria": "revision",
+      "precio": 35000, "disponible": true, "destacado": false },
+    { "codigo": "MS-03", "nombre": "Alineado y balanceo", "categoria": "revision",
+      "precio": 22000, "disponible": false, "destacado": false },
+    { "codigo": "MS-04", "nombre": "Cambio de pastillas", "categoria": "frenos",
+      "precio": 30000, "disponible": true, "destacado": false },
+    { "codigo": "MS-05", "nombre": "Rectificado de discos", "categoria": "frenos",
+      "precio": 40000, "disponible": true, "destacado": false },
+    { "codigo": "MS-06", "nombre": "Revisión de batería", "categoria": "electrico",
+      "precio": 8000, "disponible": true, "destacado": false },
+    { "codigo": "MS-07", "nombre": "Cambio de luces", "categoria": "electrico",
+      "precio": 12000, "disponible": true, "destacado": false },
+    { "codigo": "MS-08", "nombre": "Diagnóstico por escáner", "categoria": "electrico",
+      "precio": 18000, "disponible": false, "destacado": false }
+  ]
+}

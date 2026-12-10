@@ -144,19 +144,51 @@ filtro.addEventListener("change", mostrarCatalogo);
 
 // ---------- 3. Historial
 function mostrarRegistros() {
-  // Vaciar la lista y crear un <li> por registro con r.resumen()
+  //? Vaciar la lista y crear un <li> por registro con r.resumen()
+  listaRegistros.innerHTML = ""; //se vacia lista resgistros
+  registros.forEach((registro) => { //para aca elemento dentro de registro
+    const elemento = createElement("li"); //se crea un elemento li
+    elemento.textContent = registro.resumen(); //se llena con el texto ya formateado desde el metodo resumen
+    listaRegistros.append(elemento); //se añade al final del contenedor con append
+  })
 }
 
 function guardarRegistros() {
-  // localStorage.setItem(CLAVE_REGISTROS, JSON.stringify(registros))
+  //? localStorage.setItem(CLAVE_REGISTROS, JSON.stringify(registros))
+  localStorage.setItem(CLAVE_REGISTROS, JSON.stringify(registros));
 }
 
 function cargarRegistros() {
-  // getItem → si es null, salir · JSON.parse → map(…) a new Registro(…)
+  //? getItem → si es null, salir · JSON.parse → map(…) a new Registro(…)
+  const texto = localStorage.getItem(CLAVE_REGISTROS);
+  if (texto === null) return;
+  registros = JSON.parse(texto).map((dato) =>
+    new Registro(
+      dato.cliente,
+      dato.item,
+      dato.cantidad,
+      dato.extra,
+      dato.fecha
+    ));
 }
 
-// Pista: evento "submit" del formulario: preventDefault, crear, push,
-// guardar, mostrar, reset y revisarFormulario()
+//? Pista: evento "submit" del formulario: preventDefault, crear, push,
+formulario.addEventListener("submit", (evento) => {
+  //? guardar, mostrar, reset y revisarFormulario()
+  evento.preventDefault(); //evita que el formulario realize su funcion normal lo que limpiaria la pagina
+
+  const nuevoRegistro = registroDelFormulario();
+
+  registros.push(nuevoRegistro); //se añade el formulario que se acaba de registrar, a los anteriormente registrados
+
+  guardarRegistros(); //se llama al metodo guardar registros
+  mostrarRegistros(); //se llama al metodo mostrar registros
+
+  formulario.reset(); //se resetea el formulario
+
+  revisarFormulario(); //se llama al metodo
+})
+
 
 // ---------- 4. Geolocalización
 function mostrarUbicacion(u) {
@@ -169,7 +201,9 @@ function mostrarUbicacion(u) {
 
 // ---------- Inicio
 // a) Si hay ubicación guardada, mostrarla
-// b) cargarRegistros() y mostrarRegistros()
+//? b) cargarRegistros() y mostrarRegistros()
+cargarRegistros();
+mostrarRegistros();
 
 //? c) fetch("data/servicios.json") → respuesta.json() →
 fetch("data/servicios.json") //trae los datos desde servicios.json

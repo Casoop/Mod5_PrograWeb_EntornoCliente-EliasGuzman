@@ -95,25 +95,52 @@ function mostrarCatalogo() {
 }
 
 function llenarSelect() {
-  // Por cada disponible: crear <option> con value = codigo
-  // y texto = nombre (precio)
+  //? Por cada disponible: crear <option> con value = codigo
+  selItem.innerHTML = ""; // se limpia el contenedor
+
+  catalogo.filter((servicio) => servicio.disponible).forEach((servicio) => { //se filtran los servicios que cuenten con la key disponible, despues por cada uno de ellos:
+    const opcion = document.createElement("option"); //se recrea un elemento option
+    opcion.value = servicio.codigo; //se le da el value del codigo que viene desde el JSON
+    //? y texto = nombre (precio)
+    opcion.textContent = `${servicio.nombre} (${colones(servicio.precio)})`; //como textContent se le añade la plantilla
+    selItem.append(opcion); //se añade al final del select
+  });
 }
 
-// ---------- 2. Formulario
+//? ---------- 2. Formulario
 function registroDelFormulario() {
-  // Buscar el item elegido con find (codigo === selItem.value)
-  // return new Registro(nombre sin espacios, item, cantidad, extra.checked)
+  //? Buscar el item elegido con find (codigo === selItem.value)
+  const itemElegido = catalogo.find((servicio) =>
+    servicio.codigo === selItem.value
+  );
+
+  //? return new Registro(nombre sin espacios, item, cantidad, extra.checked)
+  return new Registro(cliente.value.trim(), itemElegido, cantidad.value, extra.checked);
 }
 
 function revisarFormulario() {
-  // nombreOk: al menos 3 letras (trim) · cantidadOk: Number(cantidad) >= 1
-  // classList.toggle("error", …) en el nombre si escribió algo muy corto
-  // enviar.disabled = … (apagado si algo no está bien)
-  // estimado: "Total estimado: ₡…" con registroDelFormulario().total()
+  //? nombreOk: al menos 3 letras (trim) · cantidadOk: Number(cantidad) >= 1
+  const nombreOk = cliente.value.trim().length >= 3; //recorta los estacios al inicio y al final "limpiando" el nombre de espacios extra, y tras ello verifica si es mayor o igual a 3
+  const cantidadOk = Number(cantidad.value) >= 1; //pasa el valor guardado en cantidad a numeros y despues verifica si es mayor o igual a 1
+
+  //? classList.toggle("error", …) en el nombre si escribió algo muy corto
+  //cliente.classList.toggle("error", !nombreOk); //esta no sirve ya que sino siemre se mantiene activa la clase error
+  cliente.classList.toggle("error", cliente.value.length > 0 && !nombreOk);
+
+  //? enviar.disabled = … (apagado si algo no está bien)
+  enviar.disabled = !(nombreOk && cantidadOk && selItem.value !== "");
+
+  //? estimado: "Total estimado: ₡…" con registroDelFormulario().total()
+  estimado.textContent = `Total estimado: ${colones(registroDelFormulario() ? registroDelFormulario().total() : 0)}`;
 }
 
-// Pista: addEventListener "input" en cliente y cantidad;
-// "change" en item, extra y filtro
+//? Pista: addEventListener "input" en cliente y cantidad;
+cliente.addEventListener("input", revisarFormulario);
+cantidad.addEventListener("input", revisarFormulario);
+//? "change" en item, extra y filtro
+selItem.addEventListener("change", revisarFormulario);
+extra.addEventListener("change", revisarFormulario);
+filtro.addEventListener("change", mostrarCatalogo);
 
 // ---------- 3. Historial
 function mostrarRegistros() {

@@ -1,0 +1,32 @@
+/* estilos.css — Lavacar Espuma Tica (AC N.º 1). No necesita modificarlo. */
+:root { --principal: #00838f; --claro: #f6f6f8; --texto: #222; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--texto);
+  background: var(--claro); }
+.cabecera { background: var(--principal); color: #fff; padding: 18px 24px; }
+.cabecera h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.cabecera p { margin: 0; opacity: 0.9; }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px;
+  max-width: 1100px; margin: 0 auto; }
+section { background: #fff; border-radius: 8px; padding: 14px 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+h2 { margin-top: 0; color: var(--principal); font-size: 1.15rem; }
+ul { padding-left: 0; list-style: none; }
+li { padding: 6px 10px; border-bottom: 1px solid #e5e5e5; }
+label { display: block; margin-top: 8px; font-weight: bold; font-size: 0.9rem; }
+label.casilla { font-weight: normal; }
+input[type="text"], input[type="number"], select { width: 100%; padding: 6px;
+  margin-top: 4px; border: 1px solid #bbb; border-radius: 4px; font-size: 0.95rem; }
+#filtro { width: auto; }
+button { margin-top: 10px; padding: 8px 14px; border: 0; border-radius: 4px;
+  background: var(--principal); color: #fff; font-size: 0.95rem; cursor: pointer; }
+button:disabled { background: #aaa; cursor: not-allowed; }
+#estimado, #resumen-catalogo, #texto-ubicacion { font-weight: bold; }
+
+/* Clases para usar desde JavaScript */
+.destacado { background: #fff7d6; border-left: 5px solid var(--principal); font-weight: bold; }
+.destacado::after { content: " ★ Recomendado"; color: var(--principal); }
+.agotado { color: #999; text-decoration: line-through; }
+.error { border-color: #c62828 !important; background: #fdecea; }
+.oculto { display: none; }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } }

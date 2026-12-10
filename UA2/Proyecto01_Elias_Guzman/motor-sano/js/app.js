@@ -16,6 +16,7 @@ const estimado = document.getElementById("estimado");
 const enviar = document.getElementById("enviar");
 const listaRegistros = document.getElementById("lista-registros");
 const textoUbicacion = document.getElementById("texto-ubicacion");
+const botonUbicar = document.getElementById("ubicar"); //se añade para poder tener un nodo enlazado al boton "guardar mi ubicacion"
 
 // ---------- Datos
 const CLAVE_REGISTROS = "motor-sano.registros";
@@ -94,6 +95,17 @@ function mostrarUbicacion(u) {
 // ---------- Inicio
 // a) Si hay ubicación guardada, mostrarla
 // b) cargarRegistros() y mostrarRegistros()
-// c) fetch("data/servicios.json") → respuesta.json() →
-//    catalogo = datos.servicios;
-//    mostrarCatalogo(); llenarSelect(); revisarFormulario();
+
+//? c) fetch("data/servicios.json") → respuesta.json() →
+fetch("data/servicios.json") //trae los datos desde servicios.json
+  .then((respuesta) => respuesta.json())
+  .then((datos) => { //data es (respuesta.json())
+    //? catalogo = datos.servicios;
+    catalogo = datos.servicios; //catalogo guarda unicamente los datos que tengan la key servicios
+    //? mostrarCatalogo(); llenarSelect(); revisarFormulario();
+    //se llaman las 3 funciones para enviar los datos desde aca
+    mostrarCatalogo();
+    llenarSelect();
+    revisarFormulario();
+  });
+

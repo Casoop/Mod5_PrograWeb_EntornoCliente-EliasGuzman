@@ -40,7 +40,10 @@ class Registro {
   }
 
   resumen() {
-    // "cliente · cantidad × nombre · ₡total · fecha"
-    // Fecha: new Date(this.fecha).toLocaleDateString("es-CR")
+    //? Fecha: new Date(this.fecha).toLocaleDateString("es-CR")
+    const totalFormateado = this.total().toLocaleString("es-CR"); //en esta constante se guarda el total enviado desde el metodo total y se convierte al formato usado en costa rica con toLocaleString
+    const fechaFormateada = new Date(this.fecha).toLocaleDateString("es-CR"); //se toma la fecha que se envia desde el constructor y se le da el formato utilizado en costa rica
+    //? "cliente · cantidad × nombre · ₡total · fecha"
+    return `${this.cliente} · ${this.cantidad} × ${this.item.nombre} · ₡${totalFormateado} · ${fechaFormateada}`; //de donde sale nombre, viene desde el JSON, se busca dentro de item el nombre
   }
 }

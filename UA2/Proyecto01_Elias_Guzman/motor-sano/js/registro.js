@@ -18,17 +18,25 @@ class Registro {
   }
 
   subtotal() {
-    // precio del item × cantidad
+    //? precio del item × cantidad
+    return this.item.precio * this.cantidad; //toma el precio dentro del objeto item proveniente del JSON y lo multiplica por this.cantidad
   }
 
   descuento() {
-    // if: cantidad >= CANTIDAD_DESCUENTO →
-    //     subtotal × PORCENTAJE / 100 (redondeado)
-    // si no, 0
+    //? if: cantidad >= CANTIDAD_DESCUENTO →
+    if (this.cantidad >= CANTIDAD_DESCUENTO) {
+      //? subtotal × PORCENTAJE / 100 (redondeado)
+      return Math.round(this.subtotal() * PORCENTAJE_DESCUENTO / 100); //se llama al metodo subtotal (este le devuelve el precio del item por la cantidad) y lo multiplica por la contante del porcentaje (8), lo divide entre 100 y con math round lo redondea
+    } else {
+      //? si no, 0
+      return 0; //en caso de que no se cumpla la condicion anterior, el descuento sera de 0
+    }
   }
 
   total() {
-    // subtotal - descuento + (PRECIO_EXTRA si extra es true; si no, 0)
+    //? subtotal - descuento + (PRECIO_EXTRA si extra es true; si no, 0)
+    const costoExtra = this.extra ? PRECIO_EXTRA : 0; //ternario, consulta si this.extra es verdadero, en caso de serlo costoExtra tendra el valor de 5000 (guardado en la constante) en caso contrario entra el valor de 0
+    return this.subtotal() - this.descuento() + costoExtra; //llama a los metodos subtotal y descuento, con los datos enviados por ellos se hace una suma y tras eso se resta por costoExtra (5000 || 0)
   }
 
   resumen() {

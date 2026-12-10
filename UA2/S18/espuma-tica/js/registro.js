@@ -1,52 +1,42 @@
-// registro.js - Clase Registro (ESQUELETO DE APOYO)
+// registro.js - Clase Registro: una cita del Lavacar Espuma Tica
 
-// Reglas del negocio (constantes): ya están listas
-const PRECIO_EXTRA = 1000; // Aromatizante
-const CANTIDAD_DESCUENTO = 3; // desde esta cantidad hay descuento
-const PORCENTAJE_DESCUENTO = 10; // % de descuento
+// Reglas del negocio
+const PRECIO_EXTRA = 1000;          // aromatizante
+const CANTIDAD_DESCUENTO = 3;      // desde 3 servicios hay descuento
+const PORCENTAJE_DESCUENTO = 10;   // 10 % de descuento
 
 class Registro {
   constructor(cliente, item, cantidad, extra, fecha) {
-    // Guarde los cinco datos en this. Pistas:
     this.cliente = cliente;
-    this.item = item;
-    // cantidad llega como texto → Number(cantidad)
-    this.cantidad = Number(cantidad); //el input entrega texto
-    this.extra = extra; //true o false (casilla)
-    // fecha: si no viene, new Date().toISOString()
-    this.fecha = fecha || new Date().toISOString(); //para recuperar fechas guardadas
+    this.item = item;                   // el servicio elegido (del JSON)
+    this.cantidad = Number(cantidad);
+    this.extra = extra;                 // true si marcó el aromatizante
+    this.fecha = fecha || new Date().toISOString();
   }
 
+  // Precio por cantidad
   subtotal() {
-    // precio del item × cantidad
     return this.item.precio * this.cantidad;
   }
 
+  // Descuento solo si llega a la cantidad mínima
   descuento() {
-    // if: cantidad >= CANTIDAD_DESCUENTO →
-    //     subtotal × PORCENTAJE / 100 (redondeado)
-    // si no, 0
     if (this.cantidad >= CANTIDAD_DESCUENTO) {
-      return Math.round((this.subtotal() * PORCENTAJE_DESCUENTO) / 100);
+      return Math.round(this.subtotal() * PORCENTAJE_DESCUENTO / 100);
     }
     return 0;
   }
 
+  // Total a pagar
   total() {
-    // subtotal - descuento + (PRECIO_EXTRA si extra es true; si no, 0)
     const extra = this.extra ? PRECIO_EXTRA : 0;
     return this.subtotal() - this.descuento() + extra;
   }
 
+  // Texto que se muestra en la lista de citas
   resumen() {
-    // "cliente · cantidad × nombre · ₡total · fecha"
-    // Fecha: new Date(this.fecha).toLocaleDateString("es-CR")
     const dia = new Date(this.fecha).toLocaleDateString("es-CR");
-
-    //plantilla para mostrar la lista
-    return (
-      `${this.cliente} . ${this.cantidad} X ${this.item.nombre}` +
-      ` . ¢${this.total().toLocaleString("es-CR")} . ${dia}`
-    );
+    return `${this.cliente} · ${this.cantidad} × ${this.item.nombre}` +
+      ` · ₡${this.total().toLocaleString("es-CR")} · ${dia}`;
   }
 }

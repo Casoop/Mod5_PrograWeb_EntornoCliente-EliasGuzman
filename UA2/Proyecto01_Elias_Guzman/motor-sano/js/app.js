@@ -29,21 +29,69 @@ const colones = (n) => `₡${n.toLocaleString("es-CR")}`;
 
 // switch: devuelve el nombre visible de cada categoría
 function nombreCategoria(categoria) {
-  // Pista: switch (categoria) {
-  //   case "revision": return "Revisión"; … default: … }
+  //? Pista: switch (categoria) {
+  switch (categoria) {
+    //? case "revision": return "Revisión"; … default: … }
+    case "revision":
+      return "Revision";
+
+    case "frenos":
+      return "Frenos";
+
+    case "electrico":
+      return "Electrico";
+
+    default:
+      return "Otros";
+  }
+  
 }
 
 // ---------- 1. Catálogo
 function mostrarCatalogo() {
-  // a) elegidos = catalogo.filter(…) según filtro.value ("todos" o categoría)
-  // b) destacado = catalogo.find(…) con x.destacado
-  // c) vaciar la lista (innerHTML = "") y recorrer elegidos con for…of:
-  //    crear un <li> con: nombre · categoría · precio
-  //    si NO está disponible: classList.add("agotado") y agregar " (agotado)"
-  //    si es el destacado: classList.add("destacado") y prepend;
-//    si no, append
-  // d) disponibles = elegidos.filter(…); suma con reduce; promedio redondeado
-  // e) resumen: "N disponibles · promedio ₡X"
+  //? a) elegidos = catalogo.filter(…) según filtro.value ("todos" o categoría)
+  const elegidos = catalogo.filter((servicios) => 
+    filtro.value === "todos" || servicios.categoria === filtro.value //el filter devuelve o todos los servicios o unicamente los que cumplan la condicion de tener el mismo valor que la categoria
+  );
+  //? b) destacado = catalogo.find(…) con x.destacado
+  const destacado = catalogo.find((servicio) => servicio.destacado === true); //find se encarga de buscar la primera coincidencia dentro de servicio que cuente con la key destacado marcada como verdadera
+
+  //? c) vaciar la lista (innerHTML = "") y recorrer elegidos con for…of:
+  listaCatalogo.innerHTML = ""; //se encarga de limpiar la lista cada que se llama a la funcion, se usa innerHTML ya que limpia completamente (textContent solo se encarga del texto plano)
+
+  for (const servicio of elegidos) {
+    //? crear un <li> con: nombre · categoría · precio
+    const elemento = document.createElement("li");
+
+    let texto = `${servicio.nombre} · ${nombreCategoria(servicio.categoria)} · ${colones(servicio.precio)}`;
+
+    //? si NO está disponible: classList.add("agotado") y agregar " (agotado)"
+    if (!servicio.disponible) { //en caso de que disponible de false
+      elemento.classList.add("agotado"); //se le añade la clase agotado al elemento 
+      texto += " (agotado)"; //se funtan las cadenas del texto y agotado
+    }
+
+    //? si es el destacado: classList.add("destacado") y prepend;
+    if (destacado && servicio.codigo === destacado.codigo) {
+      elemento.classList.add("destacado"); //se le añade la clase destacado al li
+      elemento.textContent = texto; //al li de turno se le da como text content el te
+      listaCatalogo.prepend(elemento); //se coloca al inicio del contenedor con prepend
+    } else {
+      //? si no, append
+      elemento.textContent = texto;
+      listaCatalogo.append(elemento); //se añade al final del contenedor
+    }
+  }
+  
+  //? d) disponibles = elegidos.filter(…); suma con reduce; promedio redondeado
+  const disponibles = elegidos.filter((servicio) => servicio.disponible); //se filtran unicamente los servicios que cuente con la key disponible
+
+  const suma = disponibles.reduce((acumulado, servicio) => acumulado + servicio.precio, 0);
+
+  const  promedio = disponibles.length > 0 ? Math.round(suma / disponibles.length) : 0; //ternario que verifica si la cantidad de disponibles es mayor a 0, si lo es el resultado de la suma se divide entre la cantidad de disponibles
+
+  //? e) resumen: "N disponibles · promedio ₡X"
+  resumenCatalogo.textContent = `${disponibles.length} disponibles · promedio ₡${colones(promedio)}`; //se le da el formato de colones a promedio
 }
 
 function llenarSelect() {

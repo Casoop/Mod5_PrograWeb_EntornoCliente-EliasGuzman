@@ -91,7 +91,7 @@ function mostrarCatalogo() {
   const  promedio = disponibles.length > 0 ? Math.round(suma / disponibles.length) : 0; //ternario que verifica si la cantidad de disponibles es mayor a 0, si lo es el resultado de la suma se divide entre la cantidad de disponibles
 
   //? e) resumen: "N disponibles · promedio ₡X"
-  resumenCatalogo.textContent = `${disponibles.length} disponibles · promedio ₡${colones(promedio)}`; //se le da el formato de colones a promedio
+  resumenCatalogo.textContent = `${disponibles.length} disponibles · promedio ${colones(promedio)}`; //se le da el formato de colones a promedio
 }
 
 function llenarSelect() {

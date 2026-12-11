@@ -33,13 +33,13 @@ function nombreCategoria(categoria) {
   switch (categoria) {
     //? case "revision": return "Revisión"; … default: … }
     case "revision":
-      return "Revision";
+      return "Revisión";
 
     case "frenos":
       return "Frenos";
 
     case "electrico":
-      return "Electrico";
+      return "Eléctrico";
 
     default:
       return "Otros";
@@ -147,7 +147,8 @@ function mostrarRegistros() {
   //? Vaciar la lista y crear un <li> por registro con r.resumen()
   listaRegistros.innerHTML = ""; //se vacia lista resgistros
   registros.forEach((registro) => { //para aca elemento dentro de registro
-    const elemento = createElement("li"); //se crea un elemento li
+    //ERROR: faltabla document antes de create element
+    const elemento = document.createElement("li"); //se crea un elemento li
     elemento.textContent = registro.resumen(); //se llena con el texto ya formateado desde el metodo resumen
     listaRegistros.append(elemento); //se añade al final del contenedor con append
   })

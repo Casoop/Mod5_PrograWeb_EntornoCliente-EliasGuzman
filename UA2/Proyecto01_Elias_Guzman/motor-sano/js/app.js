@@ -191,17 +191,45 @@ formulario.addEventListener("submit", (evento) => {
 })
 
 
-// ---------- 4. Geolocalización
-function mostrarUbicacion(u) {
-  // "Ubicación guardada: lat, lng · fecha"
+//? ---------- 4. Geolocalización
+function mostrarUbicacion(ubicacion) {
+  const fechaFormateada = new Date(ubicacion.fecha).toLocaleString("es-CR"); //se formatea la fecha con el formato utilizado en CR
+
+  //? "Ubicación guardada: lat, lng · fecha"
+  textoUbicacion.textContent = `Ubicación guardada: ${ubicacion.lat}, ${ubicacion.lng} · ${fechaFormateada}`;
 }
 
-// Pista: click en #ubicar: revisar "geolocation" in navigator,
-// getCurrentPosition(éxito, error). En el éxito: objeto { lat, lng, fecha },
-// setItem con JSON.stringify y mostrarUbicacion. En el error: el mensaje.
+//R7 - se añade lo faltante
+botonUbicar.addEventListener("click", () => {
+  //? Pista: click en #ubicar: revisar "geolocation" in navigator,
+  if (!("geolocation" in navigator)) { //en caso de que el navegador no cuente con la capacidad de mostrar la ubicación
+    textoUbicacion.textContent = "Este navegador no tiene geolocalización."; //se mostrara este mensaje en el sitio
+    return;
+  }
+  //? getCurrentPosition(éxito, error). En el éxito: objeto { lat, lng, fecha },
+  navigator.geolocation.getCurrentPosition( //se solicita la ubicación al navegador
+    (posicion) => {
+      const ubicacion = {
+        lat: Number(posicion.coords.latitude.toFixed(4)), //con to fixed 4 se limita a solo 4 decimales
+        lng: Number(posicion.coords.longitude.toFixed(4)),
+        fecha: new Date().toISOString() //se guarda la fecha con el formato ISO
+      };
+      //? setItem con JSON.stringify y mostrarUbicacion. En el error: el mensaje.
+      localStorage.setItem(CLAVE_UBICACION, JSON.stringify(ubicacion));
+      mostrarUbicacion(ubicacion); //se envia la ubicación a la función
+    },
+    (error) => { //en caso de fallar
+      textoUbicacion.textContent = `No se pudo ubicar: ${error.message}`; //el texto pasar el mensaje de error
+    }
+  );
+});
 
-// ---------- Inicio
-// a) Si hay ubicación guardada, mostrarla
+//? ---------- Inicio
+//? a) Si hay ubicación guardada, mostrarla
+const ubicacionGuardada = localStorage.getItem(CLAVE_UBICACION);
+if (ubicacionGuardada !== null) { //en caso de tener
+  mostrarUbicacion(JSON.parse(ubicacionGuardada)); //se envia la ubicación guardada a la funcion
+}
 //? b) cargarRegistros() y mostrarRegistros()
 cargarRegistros();
 mostrarRegistros();
@@ -218,4 +246,3 @@ fetch("data/servicios.json") //trae los datos desde servicios.json
     llenarSelect();
     revisarFormulario();
   });
-
